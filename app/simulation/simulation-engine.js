@@ -136,7 +136,7 @@ render:()=>`
     <div class="extract-list" id="exList"><div class="empty">Run the extraction to see how clauses become milestones, evidence requirements and invoicing rules.</div></div>
   </div>
 </div></div>
-<p class="hint">In the real prototype this step runs on a PDF, DOCX or pasted clause with a rule-based extractor plus human review. The simulation uses pre-computed results.</p>`,
+<p class="hint">In our private prototype this step already runs on a real PDF, DOCX or pasted clause with a rule-based extractor plus human review. The simulation uses pre-computed results.</p>`,
 mount:(el)=>{
   const btn=$('#extractBtn',el), doc=$('#doc',el), list=$('#exList',el), sub=$('#exSub',el), count=$('#exCount',el);
   let reviewed=new Set();
@@ -512,12 +512,12 @@ render:()=>`
   <div class="rc"><div class="ph">Vision</div><h3>Contract-to-cash assurance</h3><ul><li>Portfolio cash forecast from readiness, not hope</li><li>Blocker analytics across customers and clauses</li><li>Readiness-backed factoring and credit-insurance partners</li><li>Cross-border, multilingual contracts by default</li></ul></div>
 </div>
 <div class="honest">
-  <div class="hbox real"><h3>Real today — in the working prototype</h3><ul><li>Create a project, upload a PDF / DOCX / text contract</li><li>Extract milestone payment clauses (rule-based, in the browser)</li><li>Turn clauses into milestones and evidence requirements</li><li>Upload evidence, require a human review per item</li><li>Milestone and project readiness score</li><li>Download a source-linked JSON invoice-readiness manifest</li></ul></div>
+  <div class="hbox real"><h3>Built today — in our private prototype</h3><ul><li>Create a project, upload a PDF / DOCX / text contract</li><li>Extract milestone payment clauses (rule-based, in the browser)</li><li>Turn clauses into milestones and evidence requirements</li><li>Upload evidence, require a human review per item</li><li>Milestone and project readiness score</li><li>Download a source-linked JSON invoice-readiness manifest</li></ul></div>
   <div class="hbox sim"><h3>Simulated in these chapters — to be built in this order</h3><ul><li>Confidence scores and clause-level source highlighting (Ch. 2)</li><li>Owners, assignments, reminders and change-order impact (Ch. 4–5)</li><li>Customer signature requests and package hashing (Ch. 5)</li><li>Supplier-portal submission and payment tracking (Ch. 6)</li><li>Portfolio readiness, forecast and blocker analytics (Ch. 7)</li></ul></div>
 </div>
 <div class="cta-row">
   <a class="btn primary" href="/#design-partner">Become a design partner</a>
-  <a class="btn" href="/workspace">Open the working prototype</a>
+  
   <a class="btn" href="#ch-1" data-go="0">Replay the simulation</a>
 </div>
 <p class="hint" style="margin-top:18px">ClearMilestone · Karlsruhe, Germany · 2026. All companies, people, contracts, amounts and dates in this simulation are fictional. The product assesses evidence completeness; it does not provide legal advice, certify compliance, or guarantee that a customer will pay.</p>

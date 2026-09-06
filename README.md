@@ -44,7 +44,7 @@ The prototype assesses evidence completeness. It does not provide legal advice, 
 - `site/simulation/index.html` — the end-to-end simulation (also the source of `app/simulation/simulation-markup.ts`)
 - `site/thanks/index.html` — confirmation page after the design-partner form
 - The design-partner form posts to Netlify Forms (form name `design-partner`, honeypot field `website`); leads arrive in the Netlify dashboard and by email notification
-- `/workspace` redirects to the hosted prototype on the ChatGPT Sites platform (`site/_redirects`)
+- The public site has no link to the prototype; `/workspace` on the public site redirects to the design-partner form (`site/_redirects`). The prototype stays on the ChatGPT Sites platform for design partners only
 
 The app source at the repository root is the ChatGPT Sites / Cloudflare Workers build (D1, R2, ChatGPT identity headers) and is not deployed by Netlify. When the landing page changes, rebuild the app, render `/` and `/thanks` from the production server, and refresh `site/`.
 

@@ -42,7 +42,7 @@ export default function Home() {
             <a className="transition hover:text-white" href="#product">Product</a>
             <a className="transition hover:text-white" href="#difference">Why us</a>
             <a className="transition hover:text-white" href="#vision">Vision</a>
-            <a className="transition hover:text-white" href="/workspace">Prototype</a>
+            <a className="transition hover:text-white" href="#design-partner">Design partners</a>
           </nav>
           <a href="/simulation" className="rounded-lg bg-[#6ef2bd] px-4 py-2 text-sm font-semibold text-[#061411] transition hover:bg-[#8bffcf]">See the simulation</a>
         </div>
@@ -57,9 +57,9 @@ export default function Home() {
             <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-white/66 sm:text-xl">ClearMilestone converts complex B2B contracts and project evidence into a live payment-readiness workflow—before missing proof becomes a delayed invoice.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="/simulation" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#6ef2bd] px-6 text-sm font-semibold text-[#061411] transition hover:-translate-y-0.5 hover:bg-[#8bffcf]">Walk through the simulation <ArrowRight className="size-4" /></a>
-              <a href="/workspace" className="inline-flex h-12 items-center justify-center rounded-xl border border-white/14 bg-white/5 px-6 text-sm font-medium text-white transition hover:bg-white/9">Open the early prototype</a>
+              <a href="#design-partner" className="inline-flex h-12 items-center justify-center rounded-xl border border-white/14 bg-white/5 px-6 text-sm font-medium text-white transition hover:bg-white/9">Become a design partner</a>
             </div>
-            <p className="mt-5 text-xs leading-5 text-white/42">The simulation walks one contract from signature to cash in nine chapters — no login, fictional data. The prototype is the first working slice of it.</p>
+            <p className="mt-5 text-xs leading-5 text-white/42">The simulation walks one contract from signature to cash in nine chapters — no login, fictional data. Design partners get the first working version.</p>
           </div>
 
           <div className="relative mx-auto w-full max-w-xl">
