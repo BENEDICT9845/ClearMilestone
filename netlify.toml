@@ -1,0 +1,12 @@
+# ClearMilestone public site — static export of the landing page + the simulation.
+# The app source at the repo root targets Cloudflare Workers / the ChatGPT Sites platform and is not built here.
+[build]
+  publish = "site"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

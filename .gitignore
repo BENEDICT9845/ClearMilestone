@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+.vinext/
+.wrangler/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+work/
+.DS_Store
+Thumbs.db

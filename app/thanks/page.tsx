@@ -1,0 +1,5 @@
+import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+
+export default function ThanksPage() {
+  return <main className="grid min-h-screen place-items-center bg-[#071513] px-5 text-white"><div className="w-full max-w-xl rounded-[1.5rem] border border-white/10 bg-white/5 p-8 text-center shadow-2xl sm:p-12"><span className="mx-auto grid size-13 place-items-center rounded-full bg-[#6ef2bd]/12 text-[#6ef2bd]"><CheckCircle2 className="size-6" /></span><p className="mt-7 text-xs font-semibold uppercase tracking-[.16em] text-[#6ef2bd]">Thank you</p><h1 className="mt-4 text-4xl font-semibold tracking-[-.045em]">Your experience can shape the product.</h1><p className="mx-auto mt-5 max-w-md text-sm leading-6 text-white/58">We will review your note and get in touch about a short research conversation or an early design-partner pilot.</p><a href="/" className="mt-8 inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/6 px-5 text-sm font-medium transition hover:bg-white/10"><ArrowLeft className="size-4" />Back to ClearMilestone</a></div></main>;
+}
