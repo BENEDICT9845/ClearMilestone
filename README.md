@@ -2,7 +2,7 @@
 
 ClearMilestone is a working validation prototype for pre-invoice payment readiness in project-based B2B contracts.
 
-The public landing page collects design-partner leads. `/simulation` is a public, no-login walkthrough of the whole contract-to-cash story on fictional data (nine chapters: today's problem, contract extraction, obligation graph, execution timeline, readiness check, portal submission and payment, CFO portfolio, positioning, vision) — it is the target the prototype is built towards. The signed-in workspace follows one complete product workflow:
+The public landing page collects design-partner leads. `/simulation` is a public, no-login walkthrough of the whole contract-to-cash story on fictional data (nine chapters: today's problem, contract extraction, obligation graph, execution timeline, readiness check, billing readiness and the existing finance workflow, CFO portfolio, positioning, vision) — it is the target the prototype is built towards. The signed-in workspace follows one complete product workflow:
 
 1. Create a project and upload a PDF, DOCX, or text contract.
 2. Extract milestone payment clauses in the browser.

@@ -245,54 +245,75 @@ input[type=range]{width:100%;accent-color:var(--mint);height:28px}
 .gauge .gt{font-size:13px}
 .gauge .gt b{display:block;font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .gauge .gt small{color:var(--screen-muted);font-size:12px}
-.manifest{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--screen-muted);padding:12px 14px;max-height:330px;overflow:auto;white-space:pre-wrap}
-.manifest .k{color:var(--mint)}
-.manifest .ok{color:var(--s-ready)}
-.manifest .no{color:var(--s-blocked)}
-.mf{padding:8px 14px 12px;font-size:12.5px}
-.mfrow{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--screen-rule-2)}
-.mfrow span{color:var(--screen-faint);font-family:var(--mono);font-size:11px;padding-top:1px}
-.mfrow b{font-weight:500}
-.mfrow b.ok,.mfc .ok{color:var(--s-ready)}
-.mfh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--screen-faint);font-weight:700;margin:10px 0 2px}
-.mfc{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--screen-rule-2)}
-.mfc:nth-child(7){border-top:0}
-.mfc b{font-weight:600}
-.mfc small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--screen-muted);overflow-wrap:anywhere;margin-top:1px}
-.locked{padding:26px 16px;text-align:center;color:var(--screen-muted);font-size:12.5px}
-.locked b{display:block;color:var(--screen-ink);margin-bottom:4px}
 
-/* ---------- ch6: transaction ---------- */
-.portal{background:#f6f7fb;color:#1c2530;border-radius:10px;border:1px solid rgba(0,0,0,.08);overflow:hidden;font-family:var(--sans)}
-.portal .ph{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#e9edf5;border-bottom:1px solid rgba(0,0,0,.08);font-size:12px;font-weight:600;color:#2a3a52}
-.portal .ph span{font-weight:400;color:#6b7891;font-size:11px}
-.portal .pf{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:12px}
-.portal .field{display:flex;flex-direction:column;gap:3px}
-.portal .field label{font-size:10.5px;color:#6b7891;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
-.portal .field div{padding:7px 9px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;font-family:var(--mono);font-size:11.5px;min-height:31px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.portal .field div .chk{font-size:10px;font-weight:700;color:#1b8f68}
-.portal .field div .chk.bad{color:#c0323c}
-.portal .field.wide{grid-column:1/-1}
-.portal .att{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
-.portal .att span{font-size:11px;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid #cdd5e3;font-family:var(--mono);color:#2a3a52}
-.portal .pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid rgba(0,0,0,.08);font-size:12px;color:#6b7891}
-.portal .pfoot .ok{color:#1b8f68;font-weight:600}
-.portal .pfoot .bad{color:#c0323c;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
-.step{padding:10px 10px;border-radius:9px;border:1px solid var(--screen-rule);font-size:11.5px;color:var(--screen-muted);background:rgba(255,255,255,.02);transition:all .3s}
-.step b{display:block;font-size:12px;color:var(--screen-ink);font-weight:600}
-.step small{display:block;font-family:var(--mono);font-size:10.5px;margin-top:3px}
-.step.done{border-color:rgba(52,196,140,.4);background:rgba(52,196,140,.08)}
-.step.done b{color:var(--s-ready)}
-.step.now{border-color:var(--mint);background:rgba(110,242,189,.08)}
-.cash-compare{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cc{padding:12px 14px;border-radius:10px;border:1px solid var(--screen-rule)}
-.cc .h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--screen-faint);font-weight:700}
-.cc .v{font-size:24px;font-weight:650;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
-.cc .v small{font-size:12px;font-weight:500;color:var(--screen-muted);letter-spacing:0;margin-left:4px}
-.cc.good{border-color:rgba(110,242,189,.3);background:rgba(110,242,189,.06)}
-.cc.good .v{color:var(--mint)}
-.cc p{font-size:12px;color:var(--screen-muted);margin-top:4px}
+/* ---------- ch6: billing readiness ---------- */
+.billing-layout { align-items: start; }
+.existing-billing {
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.existing-billing h3,
+.existing-billing .billing-process b { color: var(--ink); }
+.existing-billing .billing-process { color: var(--ink-2); }
+.existing-billing .billing-process li::marker { color: var(--accent); }
+.billing-card {
+  padding: 18px;
+  min-width: 0;
+}
+.billing-card h3 {
+  color: var(--screen-ink);
+  font-size: 16px;
+  font-weight: 650;
+}
+.billing-amount {
+  margin: 8px 0 5px;
+  color: var(--mint);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.billing-evidence {
+  margin-top: 12px;
+  color: var(--screen-muted);
+  font-size: 14px;
+}
+.billing-card details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--screen-rule);
+  color: var(--screen-muted);
+  font-size: 14px;
+}
+.billing-card summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  color: var(--screen-ink);
+  font-weight: 600;
+}
+.billing-card summary:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+.billing-card details ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.billing-process {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding-left: 24px;
+  color: var(--screen-muted);
+  font-size: 14px;
+}
+.billing-process li::marker { color: var(--mint); }
+.billing-process b {
+  display: block;
+  color: var(--screen-ink);
+  font-weight: 600;
+}
 
 /* ---------- ch7: portfolio ---------- */
 .dash{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px}
@@ -376,11 +397,9 @@ details.tableview summary{cursor:pointer;font-weight:600}
   .narr,.contract-layout,.ready-layout,.dash,.grid-2,.grid-3,.honest{grid-template-columns:1fr}
   .why,.fit,.road{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ms-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .portal .pf{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .why,.fit,.road,.ms-strip,.cash-compare{grid-template-columns:1fr}
+  .why,.fit,.road,.ms-strip{grid-template-columns:1fr}
   .topbar .sim-badge span.txt{display:none}
   .topbar .sim-badge span.txt-short{display:inline}
   .brand small{display:none}
@@ -414,7 +433,7 @@ details.tableview summary{cursor:pointer;font-weight:600}
     <div class="actors">
       <b>Who is in this story</b>
       <div class="row"><span>SEL</span><span><b style="display:inline">Veltmann Automation GmbH</b>, Karlsruhe — builds battery-module assembly lines. 180 people. The seller.</span></div>
-      <div class="row"><span>BUY</span><span><b style="display:inline">Lindqvist Cell Technologies AB</b>, Västerås (SE) — the customer. Pays via a supplier portal.</span></div>
+      <div class="row"><span>BUY</span><span><b style="display:inline">Lindqvist Cell Technologies AB</b>, Västerås (SE) — the customer. Receives invoices through its existing supplier portal.</span></div>
       <div class="row"><span>CFO</span><span>Dr. Anke Reuter, finance director at Veltmann — the economic buyer.</span></div>
     </div>
   </nav>

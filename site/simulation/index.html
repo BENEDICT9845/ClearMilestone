@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Walk one milestone-based export contract from signature to payment: obligation extraction, evidence, pre-invoice readiness, portal submission, the CFO portfolio and the vision. No login, fictional data.">
+<meta name="description" content="Walk one milestone-based export contract from signature to payment: obligation extraction, evidence, pre-invoice readiness, the existing billing workflow, the CFO portfolio and the vision. No login, fictional data.">
 <meta property="og:title" content="ClearMilestone Simulation — from contract to cash, end to end">
 <meta property="og:description" content="Nine chapters, no login, fictional data: how ClearMilestone makes milestone invoices provably ready.">
 <meta property="og:image" content="/og.png">
@@ -257,54 +257,75 @@ input[type=range]{width:100%;accent-color:var(--mint);height:28px}
 .gauge .gt{font-size:13px}
 .gauge .gt b{display:block;font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .gauge .gt small{color:var(--screen-muted);font-size:12px}
-.manifest{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--screen-muted);padding:12px 14px;max-height:330px;overflow:auto;white-space:pre-wrap}
-.manifest .k{color:var(--mint)}
-.manifest .ok{color:var(--s-ready)}
-.manifest .no{color:var(--s-blocked)}
-.mf{padding:8px 14px 12px;font-size:12.5px}
-.mfrow{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--screen-rule-2)}
-.mfrow span{color:var(--screen-faint);font-family:var(--mono);font-size:11px;padding-top:1px}
-.mfrow b{font-weight:500}
-.mfrow b.ok,.mfc .ok{color:var(--s-ready)}
-.mfh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--screen-faint);font-weight:700;margin:10px 0 2px}
-.mfc{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--screen-rule-2)}
-.mfc:nth-child(7){border-top:0}
-.mfc b{font-weight:600}
-.mfc small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--screen-muted);overflow-wrap:anywhere;margin-top:1px}
-.locked{padding:26px 16px;text-align:center;color:var(--screen-muted);font-size:12.5px}
-.locked b{display:block;color:var(--screen-ink);margin-bottom:4px}
 
-/* ---------- ch6: transaction ---------- */
-.portal{background:#f6f7fb;color:#1c2530;border-radius:10px;border:1px solid rgba(0,0,0,.08);overflow:hidden;font-family:var(--sans)}
-.portal .ph{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#e9edf5;border-bottom:1px solid rgba(0,0,0,.08);font-size:12px;font-weight:600;color:#2a3a52}
-.portal .ph span{font-weight:400;color:#6b7891;font-size:11px}
-.portal .pf{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:12px}
-.portal .field{display:flex;flex-direction:column;gap:3px}
-.portal .field label{font-size:10.5px;color:#6b7891;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
-.portal .field div{padding:7px 9px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;font-family:var(--mono);font-size:11.5px;min-height:31px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.portal .field div .chk{font-size:10px;font-weight:700;color:#1b8f68}
-.portal .field div .chk.bad{color:#c0323c}
-.portal .field.wide{grid-column:1/-1}
-.portal .att{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
-.portal .att span{font-size:11px;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid #cdd5e3;font-family:var(--mono);color:#2a3a52}
-.portal .pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid rgba(0,0,0,.08);font-size:12px;color:#6b7891}
-.portal .pfoot .ok{color:#1b8f68;font-weight:600}
-.portal .pfoot .bad{color:#c0323c;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
-.step{padding:10px 10px;border-radius:9px;border:1px solid var(--screen-rule);font-size:11.5px;color:var(--screen-muted);background:rgba(255,255,255,.02);transition:all .3s}
-.step b{display:block;font-size:12px;color:var(--screen-ink);font-weight:600}
-.step small{display:block;font-family:var(--mono);font-size:10.5px;margin-top:3px}
-.step.done{border-color:rgba(52,196,140,.4);background:rgba(52,196,140,.08)}
-.step.done b{color:var(--s-ready)}
-.step.now{border-color:var(--mint);background:rgba(110,242,189,.08)}
-.cash-compare{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cc{padding:12px 14px;border-radius:10px;border:1px solid var(--screen-rule)}
-.cc .h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--screen-faint);font-weight:700}
-.cc .v{font-size:24px;font-weight:650;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
-.cc .v small{font-size:12px;font-weight:500;color:var(--screen-muted);letter-spacing:0;margin-left:4px}
-.cc.good{border-color:rgba(110,242,189,.3);background:rgba(110,242,189,.06)}
-.cc.good .v{color:var(--mint)}
-.cc p{font-size:12px;color:var(--screen-muted);margin-top:4px}
+/* ---------- ch6: billing readiness ---------- */
+.billing-layout { align-items: start; }
+.existing-billing {
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.existing-billing h3,
+.existing-billing .billing-process b { color: var(--ink); }
+.existing-billing .billing-process { color: var(--ink-2); }
+.existing-billing .billing-process li::marker { color: var(--accent); }
+.billing-card {
+  padding: 18px;
+  min-width: 0;
+}
+.billing-card h3 {
+  color: var(--screen-ink);
+  font-size: 16px;
+  font-weight: 650;
+}
+.billing-amount {
+  margin: 8px 0 5px;
+  color: var(--mint);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.billing-evidence {
+  margin-top: 12px;
+  color: var(--screen-muted);
+  font-size: 14px;
+}
+.billing-card details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--screen-rule);
+  color: var(--screen-muted);
+  font-size: 14px;
+}
+.billing-card summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  color: var(--screen-ink);
+  font-weight: 600;
+}
+.billing-card summary:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+.billing-card details ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.billing-process {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding-left: 24px;
+  color: var(--screen-muted);
+  font-size: 14px;
+}
+.billing-process li::marker { color: var(--mint); }
+.billing-process b {
+  display: block;
+  color: var(--screen-ink);
+  font-weight: 600;
+}
 
 /* ---------- ch7: portfolio ---------- */
 .dash{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px}
@@ -388,11 +409,9 @@ body.investor .inv-banner{display:block}
   .narr,.contract-layout,.ready-layout,.dash,.grid-2,.grid-3,.honest{grid-template-columns:1fr}
   .why,.fit,.road{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ms-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .portal .pf{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .why,.fit,.road,.ms-strip,.cash-compare{grid-template-columns:1fr}
+  .why,.fit,.road,.ms-strip{grid-template-columns:1fr}
   .topbar .sim-badge span.txt{display:none}
   .topbar .sim-badge span.txt-short{display:inline}
   .chapter h2{font-size:1.55rem}
@@ -534,7 +553,7 @@ body.investor .inv-banner{display:block}
     <div class="actors">
       <b>Who is in this story</b>
       <div class="row"><span>SEL</span><span><b style="display:inline">Veltmann Automation GmbH</b>, Karlsruhe — builds battery-module assembly lines. 180 people. The seller.</span></div>
-      <div class="row"><span>BUY</span><span><b style="display:inline">Lindqvist Cell Technologies AB</b>, Västerås (SE) — the customer. Pays via a supplier portal.</span></div>
+      <div class="row"><span>BUY</span><span><b style="display:inline">Lindqvist Cell Technologies AB</b>, Västerås (SE) — the customer. Receives invoices through its existing supplier portal.</span></div>
       <div class="row"><span>CFO</span><span>Dr. Anke Reuter, finance director at Veltmann — the economic buyer.</span></div>
     </div>
   </nav>
@@ -602,9 +621,9 @@ render:()=>`
     <div class="bar" id="bar-with"></div>
     <div class="ticks"><span>26 Aug · SAT</span><span>Sep</span><span>Oct</span><span>5 Oct · paid</span></div>
     <div class="events">
-      <div><span>26 Aug</span><span>Readiness check shows <b>blocked</b>: protocol unsigned, 2 punch items open, both assigned with owners and dates.</span></div>
+      <div><span>26 Aug</span><span>Readiness check shows <b>blocked</b>: protocol unsigned, 2 punch items open, both visible with owners and dates from the source systems.</span></div>
       <div><span>4 Sep</span><span>Punch items closed, customer countersigns the SAT protocol.</span></div>
-      <div><span>5 Sep</span><span>Invoice package assembled from the evidence and submitted via the portal — compliant first time.</span></div>
+      <div><span>5 Sep</span><span>Finance reviews the evidence, creates the invoice in its billing system, and submits it through the existing customer portal.</span></div>
       <div><span>5 Oct</span><span>Paid.</span></div>
     </div>
   </div>
@@ -720,7 +739,7 @@ render:()=>`
   <h2>Every euro has a chain of custody.</h2>
   <p class="lede">Once confirmed, the contract lives as a graph: <b>clause → milestone → obligation → owner → evidence → readiness</b>. Nothing is a free-floating task. When someone asks "why can't we invoice M4 yet?", the answer is a path through this graph, not a meeting.</p>
 </div>
-<div class="aside"><b>Try it</b>Click a milestone to light up its chain. The chain is what the invoice package will later be assembled from — and what an auditor, a factoring partner or a new project manager can read without asking anyone.</div></div>
+<div class="aside"><b>Try it</b>Click a milestone to light up its chain. Follow each condition to the evidence and the team responsible for it.</div></div>
 
 <div class="screen"><div class="screen-head"><div class="crumb"><b>VA-2026-0117</b><span class="sep">/</span>Obligation graph<span class="sep">/</span>as of 8 Sep 2026</div><span class="tag">6 clauses · 5 milestones · 15 obligations</span></div>
 <div class="screen-body">
@@ -760,13 +779,13 @@ mount:(el)=>{
 /* ---- 4. Execution ---- */
 const EVENTS=[
   {d:'12 Jan',k:'ok',t:'Contract signed · 6 obligations confirmed by A. Reuter',s:'M1 advance-payment guarantee requested from the bank — M1 at risk until it arrives'},
-  {d:'26 Jan',k:'ok',t:'Advance-payment guarantee filed by Finance',s:'M1 turns ready · invoice package assembled and submitted via portal on 27 Jan'},
+  {d:'26 Jan',k:'ok',t:'Advance-payment guarantee filed by Finance',s:'M1 turns ready · Finance invoices through its usual workflow on 27 Jan'},
   {d:'24 Feb',k:'ok',t:'M1 paid — €370,000 received',s:'28 days after a compliant invoice'},
   {d:'3 Apr',k:'co',t:'Change order CO-02 signed: second vision inspection station, +€96,000',s:'Attached to M3 per Clause 15.2 · M3 becomes €558,500 · new obligation "CO-02 countersigned" added · contract now €1,946,000'},
   {d:'18 Jun',k:'warn',t:'FAT performed in Karlsruhe · protocol signed with 3 deviations',s:'M2 at risk: Clause 9.2 requires deviations closed or waived before invoicing — owner T. Weber, due 15 Jul'},
-  {d:'15 Jul',k:'ok',t:'Deviations closed, waiver countersigned by Lindqvist',s:'M2 ready · invoiced 16 Jul · paid 15 Aug (€555,000)'},
+  {d:'15 Jul',k:'ok',t:'Deviations closed, waiver countersigned by Lindqvist',s:'M2 ready · Finance invoices 16 Jul · customer pays 15 Aug (€555,000)'},
   {d:'24 Jul',k:'warn',t:'Line delivered DAP Västerås · CMR signed by consignee',s:'M3 at risk: transport insurance certificate not filed · P. Ndiaye assigned · packing list confirms CO-02 scope'},
-  {d:'26 Aug',k:'bad',t:'SAT performed · 2 punch items open · protocol unsigned',s:'M4 blocked: safety-fence interlock (Service) and Swedish HMI language pack (Software) · both assigned with due dates · finance is told not to invoice yet'},
+  {d:'26 Aug',k:'bad',t:'SAT performed · 2 punch items open · protocol unsigned',s:'M4 blocked: safety-fence interlock (Service) and Swedish HMI language pack (Software) · owners and due dates visible · finance sees the milestone is blocked'},
   {d:'8 Sep',k:'ok',t:'Today',s:'€925,000 paid · €558,500 at risk · €370,000 blocked · €92,500 not yet due'},
 ];
 const MSTATE=[ // per event index: state for M1..M5
@@ -787,7 +806,7 @@ render:()=>`
   <h2>The project moves. The graph moves with it.</h2>
   <p class="lede">From January to September the line is built, changed, tested, shipped and installed. Each event either <b>adds evidence</b>, <b>changes an obligation</b> (a change order) or <b>fails a condition</b> (open punch items). Finance never has to ask "can we invoice?" — the readiness state answers it, and every amber or red item already has an owner and a date.</p>
 </div>
-<div class="aside"><b>Try it</b>Drag the timeline. Watch M3 change value when the change order lands, and watch the same evidence gaps that cost 31 days in Chapter 1 show up the day they occur.</div></div>
+<div class="aside"><b>Try it</b>Drag the timeline. Watch M3 change value when the change order lands. This timeline follows the delayed scenario from Chapter 1. Chapters 5 and 6 show the alternative in which finance sees the blockers early.</div></div>
 
 <div class="screen"><div class="screen-head"><div class="crumb"><b>VA-2026-0117</b><span class="sep">/</span>Timeline</div><span class="tag">Drag to move through 2026</span></div>
 <div class="screen-body">
@@ -836,29 +855,27 @@ render:()=>`
 <div class="narr"><div>
   <p class="eyebrow">Chapter 5 · Readiness check</p>
   <h2>Red means "don't invoice yet" — and says exactly why.</h2>
-  <p class="lede">It is 26 August. The site-acceptance test just happened, and in Chapter 1 this is where finance sent an invoice that bounced. Here the readiness check for M4 shows <b>2 of 5 conditions unmet</b>, who owns each, and what closes it. When the last one turns green, the invoice package is assembled from the evidence already in the graph — <b>source-linked and audit-ready</b>.</p>
+  <p class="lede">It is 26 August. The site-acceptance test just happened, and in Chapter 1 this is where finance sent an invoice that bounced. In this scenario, finance can see <b>2 of 4 evidence requirements still open</b>, who owns them, and why the €370,000 milestone is blocked.</p>
 </div>
-<div class="aside"><b>Try it</b>Walk the milestone from blocked to ready with the button on the right. Each step is something a real person on the Veltmann team does; ClearMilestone routes it, tracks it and proves it.</div></div>
+<div class="aside"><b>Try it</b>Step through fictional updates from Veltmann’s existing systems. ClearMilestone reflects the new evidence and recalculates readiness.</div></div>
 
 <div class="screen"><div class="screen-head"><div class="crumb"><b>M4</b><span class="sep">/</span>Site acceptance & commissioning · €370,000<span class="sep">/</span>Readiness</div><span class="tag" id="rdDate">26 Aug 2026</span></div>
 <div class="screen-body ready-layout">
   <div>
-    <div class="panel"><div class="panel-head"><span>Obligations under Clause 9.4 + 13</span><span class="meta" id="rdMeta">3 / 5 met</span></div><div id="oblList"></div></div>
+    <div class="panel"><div class="panel-head"><span>Obligations under Clause 9.4 + 13</span><span class="meta" id="rdMeta">2 / 4 met</span></div><div id="oblList"></div></div>
   </div>
   <div>
-    <div class="panel"><div class="gauge"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle id="gaugeArc" cx="42" cy="42" r="34" fill="none" stroke="var(--s-blocked)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="106.8" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .6s,stroke .6s"/></svg><div class="gt"><b id="gaugePct">50%</b><span id="gaugeState" class="pill blocked"><i></i>Blocked</span><br><small id="gaugeNote">Do not invoice. Protocol unsigned; punch list open.</small></div></div></div>
-    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="rdBtn" type="button">Send assignments to owners</button></div>
-    <div class="panel" style="margin-top:12px"><div class="panel-head"><span>Invoice support package</span><span class="meta" id="mfMeta">not assembled</span></div><div id="manifest"><div class="locked"><b>Locked until readiness is 100%</b>The package is generated from the evidence graph — no drag-and-drop, no re-typing.</div></div></div>
+    <div class="panel"><div class="gauge"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle id="gaugeArc" cx="42" cy="42" r="34" fill="none" stroke="var(--s-blocked)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="106.8" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .6s,stroke .6s"/></svg><div class="gt"><b id="gaugePct">50%</b><span id="gaugeState" class="pill blocked"><i></i>Blocked</span><br><small id="gaugeNote" role="status">Do not invoice. Protocol unsigned; punch list open.</small></div></div></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="rdBtn" type="button">Show source update: work in progress</button></div>
   </div>
 </div></div>`,
 mount:(el)=>{
-  const list=$('#oblList',el), btn=$('#rdBtn',el), arc=$('#gaugeArc',el), pct=$('#gaugePct',el), state=$('#gaugeState',el), note=$('#gaugeNote',el), meta=$('#rdMeta',el), mf=$('#manifest',el), mfMeta=$('#mfMeta',el), rdDate=$('#rdDate',el);
+  const list=$('#oblList',el), btn=$('#rdBtn',el), arc=$('#gaugeArc',el), pct=$('#gaugePct',el), state=$('#gaugeState',el), note=$('#gaugeNote',el), meta=$('#rdMeta',el), rdDate=$('#rdDate',el);
   const O=[
     {l:'SAT protocol signed by customer',s:'miss',who:'Project mgmt · T. Weber',sub:'Customer will not sign while punch items are open (Cl. 12.3 / 9.4)',due:'blocked by #2'},
     {l:'Punch list closed or waived in writing',s:'miss',who:'Service · J. Ritter',sub:'2 open: safety-fence interlock (Service) · Swedish HMI language pack (Software · D. Sato)',due:'due 3 Sep'},
     {l:'Commissioning report',s:'ok',who:'Service · J. Ritter',sub:'Commissioning_BML-4.pdf · 25 Aug · reviewed by A. Reuter'},
     {l:'Operator training record (signed attendance, Cl. 13)',s:'ok',who:'Service · J. Ritter',sub:'Training_Attendance_2026-08-25.pdf · 8 operators · reviewed'},
-    {l:'Invoice rule 9.6: portal + PO 4500-118-207 + milestone ref',s:'ok',who:'Finance · S. Brandl',sub:'Prefilled from the graph · will be validated at submission'},
   ];
   let step=0;
   const draw=()=>{
@@ -868,86 +885,106 @@ mount:(el)=>{
     const blocked=O.some(o=>o.s==='miss'), warn=O.some(o=>o.s==='warn');
     const cls=blocked?'blocked':warn?'risk':'ready';
     arc.style.stroke = cls==='ready'?'var(--s-ready)':cls==='risk'?'var(--s-risk)':'var(--s-blocked)';
-    state.className='pill '+cls; state.innerHTML=`<i></i>${cls==='ready'?'Ready to invoice':cls==='risk'?'In progress':'Blocked'}`;
+    state.className='pill '+cls; state.innerHTML=`<i></i>${cls==='ready'?'Ready to bill':cls==='risk'?'In progress':'Blocked'}`;
   };
-  const STEPS=[
-    {label:'Send assignments to owners',after:()=>{ O[1].s='warn'; O[1].sub='Assigned · interlock → J. Ritter (due 2 Sep) · HMI pack → D. Sato (due 3 Sep) · customer PM copied'; O[1].due='in progress'; O[0].due='waiting on #2'; note.textContent='Two owners notified with due dates. Finance sees the same status — no separate email thread.'; rdDate.textContent='26 Aug 2026'; toast('2 assignments sent · reminders scheduled'); }},
-    {label:'Simulate: punch items closed',after:()=>{ O[1].s='ok'; O[1].sub='Punch_List_BML-4_closed.pdf · both items signed off by Lindqvist site lead · 3 Sep'; O[1].due=''; O[0].s='warn'; O[0].sub='Signature request sent to Lindqvist with the closed punch list attached'; O[0].due='requested 3 Sep'; note.textContent='Punch list closed with the customer\'s sign-off. Only the protocol signature is outstanding.'; rdDate.textContent='3 Sep 2026'; }},
-    {label:'Simulate: customer signs SAT protocol',after:()=>{ O[0].s='ok'; O[0].sub='SAT_Protokoll_BML-4_signed.pdf · signed by E. Lindqvist, plant manager · 4 Sep · reviewed by A. Reuter'; O[0].due=''; note.textContent='All conditions under 9.4 and 13 are met and reviewed. Invoice may be issued.'; rdDate.textContent='4 Sep 2026'; toast('M4 is ready to invoice · €370,000'); }},
-    {label:'Assemble invoice package',after:()=>{
-      mfMeta.textContent='assembled 5 Sep · 6 files · manifest v1';
-      mf.innerHTML=`<div class="mf">
-<div class="mfrow"><span>package</span><b>VA-2026-0117 / M4 / v1 · assembled 5 Sep 2026</b></div>
-<div class="mfrow"><span>counterparty</span><b>Lindqvist Cell Technologies AB · PO 4500-118-207</b></div>
-<div class="mfrow"><span>milestone</span><b>9.4 Site acceptance & commissioning · EUR 370,000.00</b></div>
-<div class="mfrow"><span>readiness</span><b class="ok">READY · 5 / 5 conditions · reviewed by A. Reuter</b></div>
-<div class="mfrow"><span>tax note</span><b>Intra-EU B2B supply with installation · reverse charge, Art. 196 VAT Directive</b></div>
-<div class="mfh">Conditions and evidence</div>
-<div class="mfc"><span class="ok">✓</span><div><b>9.4 · SAT protocol signed</b><small>SAT_Protokoll_BML-4_signed.pdf · sha256 7f3a…c19e · p.2 signed E. Lindqvist · source §9.4 p.12</small></div></div>
-<div class="mfc"><span class="ok">✓</span><div><b>9.4 · Punch list closed</b><small>Punch_List_BML-4_closed.pdf · sha256 b02d…44e7 · items 1–2 closed 3 Sep · source §12.3 p.14</small></div></div>
-<div class="mfc"><span class="ok">✓</span><div><b>9.4 · Commissioning report</b><small>Commissioning_BML-4.pdf · sha256 91cc…0a51</small></div></div>
-<div class="mfc"><span class="ok">✓</span><div><b>13.1 · Training attendance</b><small>Training_Attendance_2026-08-25.pdf · sha256 e8d1…77b0 · 8 operators · source §13.1 p.15</small></div></div>
-<div class="mfc"><span class="ok">✓</span><div><b>9.6 · Submission rule</b><small>portal · PO ref · milestone ref — pre-validated, see Chapter 6</small></div></div>
-</div>`;
-      note.textContent='Package generated from the graph. Every line points at a file, a page and a reviewer.'; btn.disabled=true; btn.textContent='Package assembled ✓'; rdDate.textContent='5 Sep 2026'; toast('Invoice support package assembled');
-    }},
+  const steps = [
+    {
+      label:'Show source update: work in progress',
+      apply() {
+        O[1].s = 'warn';
+        O[1].sub = 'Existing service and software tasks show work in progress for J. Ritter and D. Sato.';
+        O[1].due = 'in progress';
+        O[0].due = 'waiting on punch list';
+        note.textContent = 'Project teams work in their existing tools. Finance can see who owns the open work.';
+      },
+    },
+    {
+      label:'Show source update: punch list closed',
+      apply() {
+        O[1].s = 'ok';
+        O[1].sub = 'Punch_List_BML-4_closed.pdf · both items signed off by Lindqvist site lead · 3 Sep';
+        O[1].due = '';
+        O[0].s = 'warn';
+        O[0].sub = 'The existing document register shows that the protocol is still awaiting the customer’s signature.';
+        O[0].due = 'signature pending';
+        note.textContent = 'The punch list is closed. Finance can see that the protocol signature is still outstanding.';
+        rdDate.textContent = '3 Sep 2026';
+      },
+    },
+    {
+      label:'Show source update: protocol signed',
+      apply() {
+        O[0].s = 'ok';
+        O[0].sub = 'SAT_Protokoll_BML-4_signed.pdf · signed by E. Lindqvist · 4 Sep · reviewed by A. Reuter';
+        O[0].due = '';
+        note.textContent = 'All four evidence requirements are met. Finance can review the milestone and invoice through its usual process.';
+        rdDate.textContent = '4 Sep 2026';
+        toast('M4 is ready to bill · €370,000');
+      },
+    },
   ];
-  btn.addEventListener('click',()=>{ if(step>=STEPS.length) return; STEPS[step].after(); step++; draw(); if(step<STEPS.length) btn.textContent=STEPS[step].label; });
+  btn.addEventListener('click', () => {
+    steps[step].apply();
+    step += 1;
+    draw();
+    if (step === steps.length) {
+      btn.disabled = true;
+      btn.textContent = 'All example updates shown';
+      return;
+    }
+    btn.textContent = steps[step].label;
+  });
   draw();
 }});
 
-/* ---- 6. Transaction ---- */
-CH.push({id:'transaction',title:'The B2B transaction',sub:'Portal submission, three-way match, cash',
-render:()=>`
+/* ---- 6. Billing readiness ---- */
+CH.push({
+  id:'billing-readiness',
+  title:'Ready for finance to bill',
+  sub:'What ClearMilestone shows and where finance acts',
+  render:()=>`
 <div class="narr"><div>
-  <p class="eyebrow">Chapter 6 · The transaction</p>
-  <h2>A compliant invoice, first time, into the customer's system.</h2>
-  <p class="lede">Large buyers do not process emailed PDFs. They run supplier portals with mandatory fields, attachment rules and a three-way match between <b>purchase order</b>, <b>acceptance evidence</b> and <b>invoice</b>. ClearMilestone fills the submission from the graph, attaches the package and checks the rules <b>before</b> the customer's accounts-payable team can reject anything.</p>
+  <p class="eyebrow">Chapter 6 · Billing readiness</p>
+  <h2>Finance can see when €370,000 is ready to bill.</h2>
+  <p class="lede">On 4 September, the signed site-acceptance protocol is recorded in Veltmann’s document system. ClearMilestone reads the update and shows finance that the evidence for milestone M4 is complete.</p>
 </div>
-<div class="aside"><b>The transaction, made honest</b>The invoice is not "sent". It is validated against the contract's own rules (Clause 9.6), matched by the buyer, approved and paid 30 days after compliant receipt (Clause 9.7). Every stage is visible to Veltmann's CFO.</div></div>
+<div class="aside"><b>Same billing workflow</b>Finance decides when to invoice and issues it in the system it already uses. The customer receives it through the usual channel.</div></div>
 
-<div class="screen"><div class="screen-head"><div class="crumb"><b>M4</b><span class="sep">/</span>Invoice VA-INV-2026-0412<span class="sep">/</span>Submission</div><span class="tag">Buyer-side portal, simulated</span></div>
-<div class="screen-body">
-  <div class="grid-2">
-    <div class="portal">
-      <div class="ph">Lindqvist Supplier Portal <span>Invoice submission · supplier 20881 Veltmann Automation GmbH</span></div>
-      <div class="pf">
-        <div class="field"><label>Purchase order</label><div>4500-118-207 <span class="chk">✓ matches</span></div></div>
-        <div class="field"><label>Milestone reference</label><div>9.4 · Site acceptance <span class="chk">✓</span></div></div>
-        <div class="field"><label>Invoice number</label><div>VA-INV-2026-0412</div></div>
-        <div class="field"><label>Invoice date</label><div>05.09.2026</div></div>
-        <div class="field"><label>Net amount</label><div>EUR 370,000.00 <span class="chk">✓ ≤ open PO</span></div></div>
-        <div class="field"><label>VAT</label><div>0% · reverse charge (Art. 196 VAT Directive) <span class="chk">✓</span></div></div>
-        <div class="field wide"><label>Acceptance evidence</label><div>SAT protocol signed 04.09.2026 · punch list closed <span class="chk">✓ required for 9.4</span></div></div>
-      </div>
-      <div class="att"><span>VA-INV-2026-0412.pdf</span><span>SAT_Protokoll_BML-4_signed.pdf</span><span>Punch_List_BML-4_closed.pdf</span><span>Commissioning_BML-4.pdf</span><span>Training_Attendance.pdf</span><span>manifest_M4_v1.json</span></div>
-      <div class="pfoot"><span id="pfootMsg">Pre-check: <span class="ok">7 / 7 rules pass</span></span><button class="btn primary small" id="submitBtn" type="button" style="color:#061411">Submit invoice</button></div>
+<div class="grid-2 billing-layout">
+  <section class="screen" aria-labelledby="billing-amount-heading">
+    <div class="screen-head">
+      <div class="crumb"><b>ClearMilestone</b><span class="sep">/</span>VA-2026-0117<span class="sep">/</span>M4 · Site acceptance</div>
+      <span class="tag">Read-only view</span>
     </div>
-    <div>
-      <div class="panel" style="padding:14px"><h3>What the customer's system does next</h3><p class="sub">Each step is where a non-compliant invoice would have stalled.</p>
-        <div class="steps" id="txSteps" style="grid-template-columns:1fr;gap:6px">
-          <div class="step"><b>Received</b>Portal intake<small>5 Sep</small></div>
-          <div class="step"><b>Format & field validation</b>PO, milestone ref, tax note, attachments<small>5 Sep</small></div>
-          <div class="step"><b>Three-way match</b>PO 4500-118-207 ↔ SAT protocol ↔ invoice<small>8 Sep</small></div>
-          <div class="step"><b>Approved for payment</b>Plant manager + AP<small>10 Sep</small></div>
-          <div class="step"><b>Paid</b>EUR 370,000.00 · SEPA<small>5 Oct · day 30</small></div>
-        </div>
-      </div>
-      <div class="cash-compare">
-        <div class="cc"><div class="h">Without · Chapter 1</div><div class="v num">71<small>days SAT → cash</small></div><p>1 rejection · re-submitted 6 Oct · paid 5 Nov</p></div>
-        <div class="cc good"><div class="h">With ClearMilestone</div><div class="v num">40<small>days SAT → cash</small></div><p>0 rejections · compliant on 5 Sep · paid 5 Oct</p></div>
-      </div>
+    <div class="billing-card">
+      <h3 id="billing-amount-heading">What finance sees</h3>
+      <p class="billing-amount num">€370,000</p>
+      <span class="pill ready"><i></i>Ready to bill</span>
+      <p class="billing-evidence">4 of 4 evidence requirements met as of 4 September.</p>
+      <details>
+        <summary>Review evidence and contract references</summary>
+        <ul>
+          <li>Signed site-acceptance protocol · Clause 9.4</li>
+          <li>Closed punch list · Clauses 9.4 and 12.3</li>
+          <li>Commissioning report · Clause 9.4</li>
+          <li>Signed training attendance · Clause 13</li>
+        </ul>
+        <p>Clause 9.6 gives finance the submission channel and references: customer supplier portal, PO 4500-118-207 and milestone M4.</p>
+      </details>
     </div>
-  </div>
-</div></div>
-<p class="hint">The portal shown is a generic stand-in for the Coupa / Ariba / Basware-style systems large buyers use. Field rules are taken from Clause 9.6 of the fictional contract.</p>`,
-mount:(el)=>{
-  const btn=$('#submitBtn',el), steps=$$('.step',el), msg=$('#pfootMsg',el);
-  btn.addEventListener('click',()=>{
-    btn.disabled=true; btn.textContent='Submitted';
-    steps.forEach((s,i)=>setTimeout(()=>{ steps.forEach(x=>x.classList.remove('now')); s.classList.add(i===steps.length-1?'done':'now'); if(i>0) steps[i-1].classList.add('done'); if(i===steps.length-1){ msg.innerHTML='<span class="ok">Paid 5 Oct 2026 · EUR 370,000.00</span> · matched to milestone M4 in ClearMilestone'; toast('€370,000 received · M4 closed · M5 retention now trackable'); } },700*(i+1)));
-  });
-}});
+  </section>
+  <section class="billing-card existing-billing" aria-labelledby="billing-process-heading">
+    <h3 id="billing-process-heading">What happens in the existing systems</h3>
+    <ol class="billing-process">
+      <li><b>Finance reviews the milestone</b><span>Finance checks the supporting records and chooses when to issue the invoice.</span></li>
+      <li><b>Finance issues the invoice</b><span>On 5 September, finance creates it in Veltmann’s billing system and submits it through the customer’s existing supplier portal.</span></li>
+      <li><b>The customer processes payment</b><span>In this scenario, the customer pays on 5 October under the contract’s 30-day terms.</span></li>
+    </ol>
+  </section>
+</div>
+<p class="hint">Readiness reflects the evidence available for the milestone. Invoice approvals and payment follow the company’s existing process.</p>`,
+  mount:()=>{},
+});
 
 /* ---- 7. Portfolio ---- */
 const PORT=[
@@ -972,7 +1009,7 @@ CH.push({id:'portfolio',title:'The CFO view',sub:'Fourteen contracts, one questi
 render:()=>`
 <div class="narr"><div>
   <p class="eyebrow">Chapter 7 · Portfolio</p>
-  <h2>Cash you can invoice, cash at risk, cash blocked — across every project.</h2>
+  <h2>See what’s ready to bill, at risk, or blocked across projects.</h2>
   <p class="lede">Zoom out from one contract to Veltmann's whole order book: <b>14 active contracts, €24.6M contracted, €9.8M in open milestones</b>. Today that picture lives in a spreadsheet the controller rebuilds every month. Here it is live, and every blocked euro has a named reason and a named owner.</p>
 </div>
 <div class="aside"><b>Who this is for</b>The finance director sees the same evidence graph as the project managers — aggregated. Blockers become a management list, not a surprise at quarter end.</div></div>
@@ -1024,16 +1061,16 @@ render:()=>`
 <div class="fit">
   <div class="fitcard"><div class="who">Construction "pay-app" software</div><h3>Assembles billing packages before payment — for building sites</h3><p>Progress claims, lien waivers and compliance documents are collected before a payment application goes to the owner. The mechanism is the closest cousin to ours.</p><div class="stop"><b>Stops at:</b> US-style construction billing (AIA G702/G703, lien law). Not built for machinery contracts with FAT/SAT, Abnahmeprotokoll, bank guarantees or Werkvertrag acceptance.</div><div class="names investor-only"><b>Named:</b> Oracle Textura, Procore Pay, GCPay, Siteline ($18.4M, Menlo), Flashtract (acquired by Trimble), Payapps (acquired by Autodesk). <b>Sablono</b> (Berlin, €5.3M Series A with Nemetschek) captures verified progress and sells "automated payment valuation" with a renewables case study — the most dangerous name in a DACH room; it lives in construction progress tracking, not in the seller's contract-to-invoice chain.</div></div>
   <div class="fitcard"><div class="who">Contract lifecycle & obligation management</div><h3>Knows what the contract says. Does not know if you can prove it.</h3><p>CLM suites extract obligations and track milestones — a real advance over PDFs in folders.</p><div class="stop"><b>Stops at:</b> the contract. No evidence, no readiness state, no link to the outgoing invoice. Mostly bought for the buy side and for legal, not for the project team that has to collect proof.</div><div class="names investor-only"><b>Named:</b> Icertis (Obligation Management since 2018), Agiloft (launched Dec 2025). The category is consolidating around the same problem statement — none connect obligations to outgoing billing.</div></div>
-  <div class="fitcard"><div class="who">Buy-side invoice validation</div><h3>The customer's tool that rejects your invoice</h3><p>Four-way matching of PO, receipt, acceptance and invoice on the buyer's side is exactly why non-compliant invoices bounce in Chapter 1.</p><div class="stop"><b>Stops at:</b> the buyer. It validates the invoices they receive. ClearMilestone produces the invoice you send so it passes that validation first time.</div><div class="names investor-only"><b>Named:</b> Sirion (~$171M raised; began as contract-performance / invoice validation, now obligation management and 4-way matching — buy-side). Rebuttal to prepare: Sirion checks the invoice you receive; we build the one you send.</div></div>
-  <div class="fitcard"><div class="who">ERP milestone billing</div><h3>Holds the billing schedule. Someone still flips the switch by hand.</h3><p>Every serious ERP has a milestone billing plan. It knows the amount and the date.</p><div class="stop"><b>Stops at:</b> "Ready for invoice" is a manual flag. Nothing upstream checks whether the evidence exists — ERPs own the schedule, not the proof. ClearMilestone is the layer that sets that flag with evidence attached.</div><div class="names investor-only"><b>Named:</b> SAP S/4HANA milestone billing, Microsoft Dynamics 365 Project Operations (its own documentation shows the milestone set to "Ready for Invoice" by hand). We integrate here in phase 3; we do not replace it.</div></div>
-  <div class="fitcard"><div class="who">AR automation, e-invoicing & collections</div><h3>Starts after the invoice exists</h3><p>Dunning, cash application, e-invoicing networks, factoring — a large and mature market.</p><div class="stop"><b>Stops at:</b> the invoice. If the invoice is wrong or unprovable, these tools chase faster; they cannot make it payable. We hand them a compliant invoice instead of a dispute.</div><div class="names investor-only"><b>Named:</b> the broad AR/collections and e-invoicing vendors. Not competitors — future distribution and financing partners (Chapter 9).</div></div>
+  <div class="fitcard"><div class="who">Buy-side invoice validation</div><h3>The customer's tool that rejects your invoice</h3><p>Four-way matching of PO, receipt, acceptance and invoice on the buyer's side is exactly why non-compliant invoices bounce in Chapter 1.</p><div class="stop"><b>Stops at:</b> the buyer. It validates the invoices they receive. ClearMilestone shows the seller’s finance team which evidence is available before it decides to invoice.</div><div class="names investor-only"><b>Named:</b> Sirion (~$171M raised; began as contract-performance / invoice validation, now obligation management and 4-way matching — buy-side). Rebuttal to prepare: Compare how each product helps finance understand the evidence required to bill.</div></div>
+  <div class="fitcard"><div class="who">ERP milestone billing</div><h3>Holds the billing schedule. Someone still flips the switch by hand.</h3><p>Every serious ERP has a milestone billing plan. It knows the amount and the date.</p><div class="stop"><b>Stops at:</b> "Ready for invoice" is a manual flag. Nothing upstream checks whether the evidence exists — ERPs own the schedule, not the proof. ClearMilestone shows readiness and supporting evidence in its own view. Finance continues to bill through the ERP.</div><div class="names investor-only"><b>Named:</b> SAP S/4HANA milestone billing, Microsoft Dynamics 365 Project Operations (its own documentation shows the milestone set to "Ready for Invoice" by hand). We integrate here in phase 3; we do not replace it.</div></div>
+  <div class="fitcard"><div class="who">AR automation, e-invoicing & collections</div><h3>Starts after the invoice exists</h3><p>Dunning, cash application, e-invoicing networks, factoring — a large and mature market.</p><div class="stop"><b>Stops at:</b> the invoice. If the invoice is wrong or unprovable, these tools chase faster; they cannot make it payable. ClearMilestone gives finance evidence to review before billing.</div><div class="names investor-only"><b>Named:</b> the broad AR/collections and e-invoicing vendors. Not competitors — future distribution and financing partners (Chapter 9).</div></div>
   <div class="fitcard"><div class="who">Training and consulting</div><h3>How the market solves this today: people</h3><p>Industry associations sell certificate courses in contract and claims management for project managers. The problem is real enough that companies pay to train for it.</p><div class="stop"><b>Stops at:</b> knowledge in heads and checklists in Excel. It leaves with the person. ClearMilestone turns the checklist into a system the whole team and the CFO can see.</div><div class="names investor-only"><b>Named:</b> VDMA Academy and Maschinenbau-Institut certificate courses in Vertrags- und Claimsmanagement. No funded startup found in the exact wedge 2023–2026 (own research, Sept 2026).</div></div>
 </div>
 <div class="inv-banner">Investor view is on. Company names come from our own desk research (September 2026) and should be re-verified before being quoted externally.</div>
 <button class="toggle-inv" id="invToggle" type="button">Show investor view (named companies)</button>
 
 <div class="why">
-  <div><b>Seller-side, pre-invoice</b><p>Every neighbouring tool acts on the buyer's side or after the invoice exists. We act where the invoice is created — the only place a rejection can be prevented rather than handled.</p></div>
+  <div><b>Seller-side, pre-invoice</b><p>Every neighbouring tool acts on the buyer's side or after the invoice exists. ClearMilestone gives the seller visibility into missing evidence before finance creates an invoice.</p></div>
   <div><b>Built on European project conventions</b><p>FAT/SAT protocols, punch lists, DAP/CIP evidence, advance-payment and warranty guarantees, change orders under Werkvertrag law. Not a port of US construction billing.</p></div>
   <div><b>A graph with sources, not a summary</b><p>Every obligation points at the clause it came from and the file that satisfies it. Confidence is shown, humans confirm. Auditors, factoring partners and new hires can read it.</p></div>
   <div><b>An overlay, live in weeks</b><p>Sits above ERP, DMS and CLM. First value from one contract and one folder of evidence — no integration project needed to start, integrations added as the second step.</p></div>
@@ -1059,13 +1096,13 @@ render:()=>`
 <div class="paper">
 <div class="road">
   <div class="rc now"><div class="ph">Now · validating</div><h3>Milestone readiness</h3><ul><li>Contract & PO upload, obligation extraction with sources</li><li>Human review, evidence upload, readiness state</li><li>Invoice support package export</li><li>Paid readiness diagnostics with 2 design partners</li></ul></div>
-  <div class="rc"><div class="ph">Next</div><h3>Team workflow</h3><ul><li>Owners, due dates, reminders, approvals</li><li>Change-order impact on obligations</li><li>Audit trail every step of the chain</li><li>Customer signature requests from the graph</li></ul></div>
-  <div class="rc"><div class="ph">Later</div><h3>Integrations</h3><ul><li>ERP milestone billing (set "ready" with evidence)</li><li>DMS / CLM / e-mail evidence capture</li><li>Supplier-portal submission (Coupa, Ariba, Basware…)</li><li>Sector obligation templates (machinery, energy, engineering)</li></ul></div>
+  <div class="rc"><div class="ph">Next</div><h3>Team workflow</h3><ul><li>Read-only visibility into owners, due dates and approvals</li><li>Change-order impact on obligations</li><li>Audit trail every step of the chain</li><li>Visibility into customer signature status</li></ul></div>
+  <div class="rc"><div class="ph">Later</div><h3>Integrations</h3><ul><li>Read-only ERP access for milestone schedules and values</li><li>Read-only access to contract and evidence systems</li><li>Billing and approval processes stay in existing systems</li><li>Sector obligation templates (machinery, energy, engineering)</li></ul></div>
   <div class="rc"><div class="ph">Vision</div><h3>Contract-to-cash assurance</h3><ul><li>Portfolio cash forecast from readiness, not hope</li><li>Blocker analytics across customers and clauses</li><li>Readiness-backed factoring and credit-insurance partners</li><li>Cross-border, multilingual contracts by default</li></ul></div>
 </div>
 <div class="honest">
   <div class="hbox real"><h3>Built today — in our private prototype</h3><ul><li>Create a project, upload a PDF / DOCX / text contract</li><li>Extract milestone payment clauses (rule-based, in the browser)</li><li>Turn clauses into milestones and evidence requirements</li><li>Upload evidence, require a human review per item</li><li>Milestone and project readiness score</li><li>Download a source-linked JSON invoice-readiness manifest</li></ul></div>
-  <div class="hbox sim"><h3>Simulated in these chapters — to be built in this order</h3><ul><li>Confidence scores and clause-level source highlighting (Ch. 2)</li><li>Owners, assignments, reminders and change-order impact (Ch. 4–5)</li><li>Customer signature requests and package hashing (Ch. 5)</li><li>Supplier-portal submission and payment tracking (Ch. 6)</li><li>Portfolio readiness, forecast and blocker analytics (Ch. 7)</li></ul></div>
+  <div class="hbox sim"><h3>Simulated in these chapters — to be built in this order</h3><ul><li>Confidence scores and clause-level source highlighting (Ch. 2)</li><li>Visibility into owners, evidence changes and change-order impact (Ch. 4–5)</li><li>Readiness updates when acceptance evidence changes (Ch. 5)</li><li>A read-only readiness view for finance (Ch. 6)</li><li>Portfolio readiness, forecast and blocker analytics (Ch. 7)</li></ul></div>
 </div>
 <div class="cta-row">
   <a class="btn primary" href="/#design-partner">Become a design partner</a>
