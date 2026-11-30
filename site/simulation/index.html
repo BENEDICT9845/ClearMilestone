@@ -10,44 +10,22 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>ClearMilestone Simulation — from contract to cash, end to end</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#102d29">
+<link rel="stylesheet" href="/assets/brand.css">
 <style>
 :root{
-  --paper:#f4f2ea; --paper-2:#ebe8dc; --paper-3:#fbfaf6;
-  --ink:#102d26; --ink-2:#34534a; --muted:#5b6f68; --rule:rgba(16,45,38,.14); --rule-2:rgba(16,45,38,.08);
-  --accent:#157654; --accent-soft:#dcefe6;
-  --screen:#0b201c; --screen-2:#10291f; --screen-3:#163a2f; --screen-ink:#e7f0eb; --screen-muted:rgba(231,240,235,.56); --screen-faint:rgba(231,240,235,.34); --screen-rule:rgba(255,255,255,.09); --screen-rule-2:rgba(255,255,255,.05);
-  --mint:#6ef2bd; --mint-ink:#061411;
+  --paper:var(--brand-paper); --paper-2:#edf3ef; --paper-3:var(--brand-white);
+  --ink:var(--brand-ink); --ink-2:#34534a; --muted:var(--brand-muted); --rule:var(--brand-line); --rule-2:#e5ece7;
+  --accent:var(--brand-green); --accent-soft:#dcefe6;
+  --screen:var(--brand-dark); --screen-2:#173a30; --screen-3:#214b38; --screen-ink:#e7f0eb; --screen-muted:#aac6b8; --screen-faint:#a1baac; --screen-rule:rgba(255,255,255,.09); --screen-rule-2:rgba(255,255,255,.05);
+  --mint:var(--brand-mint); --mint-ink:#061411;
   --ready:#1b8f68; --risk:#b8790a; --blocked:#c0323c;
   --ready-soft:#dff2e8; --risk-soft:#f6ead0; --blocked-soft:#f7dcdc;
   --s-ready:#34c48c; --s-risk:#d4a83a; --s-blocked:#ef6d6d;
-  --sans:'Aptos','Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif;
-  --mono:'IBM Plex Mono','Cascadia Code',Consolas,'SFMono-Regular',monospace;
+  --sans:var(--brand-sans);
+  --mono:var(--brand-mono);
   --radius:14px; --shadow:0 18px 50px rgba(21,49,42,.08);
   color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0d1a17; --paper-2:#0a1512; --paper-3:#122420;
-    --ink:#e6efe9; --ink-2:#c3d2cb; --muted:#8fa39b; --rule:rgba(230,239,233,.14); --rule-2:rgba(230,239,233,.08);
-    --accent:#6ef2bd; --accent-soft:rgba(110,242,189,.12);
-    --screen:#071310; --screen-2:#0c1f1a; --screen-3:#12302a; --screen-rule:rgba(255,255,255,.11);
-    --ready:#34c48c; --risk:#d4a83a; --blocked:#ef6d6d;
-    --ready-soft:rgba(52,196,140,.14); --risk-soft:rgba(212,168,58,.14); --blocked-soft:rgba(239,109,109,.14);
-    --shadow:0 18px 50px rgba(0,0,0,.35);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0d1a17; --paper-2:#0a1512; --paper-3:#122420;
-  --ink:#e6efe9; --ink-2:#c3d2cb; --muted:#8fa39b; --rule:rgba(230,239,233,.14); --rule-2:rgba(230,239,233,.08);
-  --accent:#6ef2bd; --accent-soft:rgba(110,242,189,.12);
-  --screen:#071310; --screen-2:#0c1f1a; --screen-3:#12302a; --screen-rule:rgba(255,255,255,.11);
-  --ready:#34c48c; --risk:#d4a83a; --blocked:#ef6d6d;
-  --ready-soft:rgba(52,196,140,.14); --risk-soft:rgba(212,168,58,.14); --blocked-soft:rgba(239,109,109,.14);
-  --shadow:0 18px 50px rgba(0,0,0,.35);
-  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -63,9 +41,6 @@ p{margin:0}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--screen);color:var(--screen-ink);border-bottom:1px solid var(--screen-rule)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;text-decoration:none}
-.brand .mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid rgba(110,242,189,.35);background:rgba(110,242,189,.1);color:var(--mint)}
-.brand small{font-weight:500;color:var(--screen-muted);font-size:12px;margin-left:4px}
 .sim-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;border:1px solid rgba(212,168,58,.35);background:rgba(212,168,58,.1);color:#f1d27c;font-size:11.5px;font-weight:600;letter-spacing:.02em}
 .sim-badge .txt-short{display:none}
 .sim-badge .dot{width:6px;height:6px;border-radius:50%;background:#d4a83a;box-shadow:0 0 10px #d4a83a}
@@ -185,7 +160,7 @@ p{margin:0}
 /* ---------- ch2: contract ---------- */
 .contract-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start}
 .contract-layout>div:first-child{position:sticky;top:78px}
-.doc{background:#fbfaf3;color:#1d2b27;border-radius:10px;padding:22px 24px;font-family:var(--mono);font-size:12px;line-height:1.7;max-height:520px;overflow:auto;border:1px solid rgba(0,0,0,.08)}
+.doc{background:var(--brand-paper);color:#1d2b27;border-radius:10px;padding:22px 24px;font-family:var(--mono);font-size:12px;line-height:1.7;max-height:520px;overflow:auto;border:1px solid rgba(0,0,0,.08)}
 .doc .dh{font-family:var(--sans);font-weight:650;font-size:14px;letter-spacing:-.01em;margin-bottom:2px}
 .doc .dm{font-size:11px;color:#6a7a74;margin-bottom:14px}
 .doc h4{font-family:var(--sans);font-size:12px;margin:16px 0 6px;letter-spacing:.06em;text-transform:uppercase;color:#4c5f58}
@@ -420,7 +395,6 @@ body.investor .inv-banner{display:block}
   .why,.fit,.road,.ms-strip,.cash-compare{grid-template-columns:1fr}
   .topbar .sim-badge span.txt{display:none}
   .topbar .sim-badge span.txt-short{display:inline}
-  .brand small{display:none}
   .chapter h2{font-size:1.55rem}
   .topbar{padding:8px 12px;gap:8px}
   .topnav .counter{display:none}
@@ -431,11 +405,118 @@ body.investor .inv-banner{display:block}
   .topbar .sim-badge span.txt-short{display:none}
   .topbar .sim-badge{padding:5px 7px}
 }
+
+/* Use the landing page's light navigation and green product surfaces. */
+.sim-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--paper);
+}
+.topbar {
+  position: static;
+  min-height: 70px;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 10px 28px;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+}
+.topnav .counter { color: var(--muted); }
+.sim-badge {
+  border-color: var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.sim-badge .dot {
+  background: var(--accent);
+  box-shadow: none;
+}
+.btn { border-radius: 7px; }
+.btn:focus-visible { outline-color: currentColor; }
+.btn.ghost { color: var(--ink); border-color: var(--rule); }
+.btn.ghost:hover { background: var(--paper-2); }
+.topnav .btn.primary,
+.foot-nav .btn.primary,
+.cta-row .btn.primary { color: white; background: var(--brand-dark); }
+.topnav .btn.primary:hover:not(:disabled),
+.foot-nav .btn.primary:hover:not(:disabled),
+.cta-row .btn.primary:hover { background: #1b4d3d; }
+.topnav .btn.small { height: 44px; }
+.progress { position: static; background: var(--rule); }
+.progress i { background: var(--accent); }
+.rail { top: 73px; height: calc(100dvh - 73px); }
+.contract-layout > div:first-child { top: 88px; }
+.chapter-picker { display: none; }
+.chapter h2 { font-weight: 600; letter-spacing: -.045em; }
+.cta-row a { text-decoration: none; }
+
+@media (max-width: 1080px) {
+  .rail { height: auto; }
+}
+@media (max-width: 680px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  .topbar .sim-badge {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .topbar .sim-badge span.txt { display: none; }
+  .topbar .sim-badge span.txt-short { display: inline; }
+  .topnav { grid-column: 2; grid-row: 1 / 3; gap: 5px; }
+  .topnav .counter { display: inline; margin: 0 2px 0 0; white-space: nowrap; }
+  .topnav .btn.small { padding-inline: 7px; }
+  .rail { padding: 12px 16px; }
+  .rail .label, .rail ol { display: none; }
+  .chapter-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .chapter-picker select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: var(--paper-3);
+    color: var(--ink);
+    font: inherit;
+  }
+  .stage { padding: 22px 16px 48px; }
+  .narr { gap: 18px; }
+  .screen-head { flex-wrap: wrap; }
+  .screen-head .tag { white-space: normal; }
+  .screen-body { padding: 12px; }
+  .doc { padding: 16px 12px; }
+  .ex .src, .ex .review { flex-wrap: wrap; }
+  .timeline-ctl { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .date-now { grid-row: 1; }
+  .obl { grid-template-columns: 18px minmax(0, 1fr); }
+  .obl .who { grid-column: 2; text-align: left; white-space: normal; }
+  .foot-nav { flex-wrap: wrap; }
+  .foot-nav .btn.small { min-height: 44px; }
+}
 </style>
 
+<body>
+<header class="sim-header">
 <div class="topbar">
-  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 18 10 5 10-5"/></svg></span>ClearMilestone <small>Simulation</small></a>
-  <span class="sim-badge"><span class="dot" aria-hidden="true"></span><span class="txt">Fictional companies and data · nothing here is a live system</span><span class="txt-short">Simulated</span></span>
+  <a class="brand" href="/" aria-label="ClearMilestone home"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
+  <span class="sim-badge"><span class="dot" aria-hidden="true"></span><span class="txt">Simulation · Fictional data</span><span class="txt-short">Fictional data</span></span>
   <div class="topnav">
     <span class="counter num" id="counter">1 / 9</span>
     <button class="btn ghost small" id="prevBtn" type="button" aria-label="Previous chapter">← Prev</button>
@@ -443,11 +524,13 @@ body.investor .inv-banner{display:block}
   </div>
 </div>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
 
 <div class="shell">
   <nav class="rail" aria-label="Chapters">
     <div class="label">Contract to cash</div>
     <ol id="railList"></ol>
+    <label class="chapter-picker" for="chapter-select">Chapter<select id="chapter-select"></select></label>
     <div class="actors">
       <b>Who is in this story</b>
       <div class="row"><span>SEL</span><span><b style="display:inline">Veltmann Automation GmbH</b>, Karlsruhe — builds battery-module assembly lines. 180 people. The seller.</span></div>
@@ -491,7 +574,7 @@ const S = {
 const CH = [];
 
 /* ---- 1. Today ---- */
-CH.push({id:'today',title:'Where the money gets stuck',sub:'The problem, on one real invoice',
+CH.push({id:'today',title:'Where the money gets stuck',sub:'The problem, on one example invoice',
 render:()=>`
 <div class="narr"><div>
   <p class="eyebrow">Chapter 1 · Today</p>
@@ -733,9 +816,18 @@ mount:(el)=>{
     feed.innerHTML=EVENTS.slice(0,t+1).reverse().map(e=>`<div class="f ${e.k}"><span class="d">${e.d}</span><span class="ic">${e.k==='ok'?'✓':e.k==='bad'?'!':e.k==='warn'?'!':'Δ'}</span><span>${e.t}<small>${e.s}</small></span></div>`).join('');
   };
   tl.addEventListener('input',draw); draw();
-  // gentle autoplay once
-  let i=0; const auto=setInterval(()=>{ if(!el.classList.contains('active')||i>=8){ clearInterval(auto); return; } i++; tl.value=i; draw(); },900);
-  tl.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const autoplay = setInterval(() => {
+      if (!el.classList.contains('active') || Number(tl.value) >= Number(tl.max)) {
+        clearInterval(autoplay);
+        return;
+      }
+      tl.stepUp();
+      draw();
+    }, 900);
+    tl.addEventListener('input', () => clearInterval(autoplay), { once: true });
+    tl.addEventListener('pointerdown', () => clearInterval(autoplay), { once: true });
+  }
 }});
 
 /* ---- 5. Readiness ---- */
@@ -985,23 +1077,26 @@ render:()=>`
 mount:()=>{}});
 
 /* ================= router ================= */
-const stage=$('#stage'), rail=$('#railList'), counter=$('#counter'), prog=$('#progress'), prev=$('#prevBtn'), next=$('#nextBtn');
+const stage=$('#stage'), rail=$('#railList'), chapterSelect=$('#chapter-select'), counter=$('#counter'), prog=$('#progress'), prev=$('#prevBtn'), next=$('#nextBtn');
 const mounted=new Set(); let cur=0; const seen=new Set();
 rail.innerHTML=CH.map((c,i)=>`<li><button type="button" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><span class="t">${c.title}</span><span class="s">${c.sub}</span></span></button></li>`).join('');
+CH.forEach((chapter, index) => chapterSelect.add(new Option(`${index + 1}. ${chapter.title}`, String(index))));
 stage.innerHTML=CH.map((c,i)=>`<section class="chapter" id="ch-${i+1}" data-i="${i}" aria-labelledby="ch-${i+1}-h"></section>`).join('');
 function show(i,push=true){
   i=Math.max(0,Math.min(CH.length-1,i)); cur=i; seen.add(i);
   $$('.chapter',stage).forEach((s,k)=>{ s.classList.toggle('active',k===i); });
   const sec=$$('.chapter',stage)[i];
-  if(!mounted.has(i)){ sec.innerHTML=CH[i].render()+`<div class="foot-nav"><span class="next-hint">${i<CH.length-1?'Next: '+CH[i+1].title:'End of the simulation'}</span><div style="display:flex;gap:8px"><button class="btn small" type="button" data-nav="-1" ${i===0?'disabled':''}>← Previous</button><button class="btn primary small" type="button" data-nav="1" ${i===CH.length-1?'disabled':''}>Next chapter →</button></div></div>`; CH[i].mount(sec); mounted.add(i); }
+  if(!mounted.has(i)){ sec.innerHTML=CH[i].render()+`<div class="foot-nav"><span class="next-hint">${i<CH.length-1?'Next: '+CH[i+1].title:'End of the simulation'}</span><div style="display:flex;gap:8px"><button class="btn small" type="button" data-nav="-1" ${i===0?'disabled':''}>← Previous</button><button class="btn primary small" type="button" data-nav="1" ${i===CH.length-1?'disabled':''}>Next chapter →</button></div></div>`; const heading = $('h2', sec); heading.id = `ch-${i + 1}-h`; heading.tabIndex = -1; CH[i].mount(sec); mounted.add(i); }
   $$('button',rail).forEach((b,k)=>{ b.setAttribute('aria-current',k===i?'step':'false'); b.parentElement.classList.toggle('done',seen.has(k)&&k<i); });
+  chapterSelect.value = String(i);
   counter.textContent=`${i+1} / ${CH.length}`; prog.style.width=((i+1)/CH.length*100)+'%';
   prev.disabled=i===0; next.disabled=i===CH.length-1; next.textContent=i===CH.length-1?'End':'Next →';
   if(push){ try{ history.replaceState(null,'','#ch-'+(i+1)); }catch(e){} }
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
+chapterSelect.addEventListener('change', () => show(Number(chapterSelect.value)));
 rail.addEventListener('click',(e)=>{ const b=e.target.closest('button[data-i]'); if(b) show(+b.dataset.i); });
-stage.addEventListener('click',(e)=>{ const b=e.target.closest('[data-nav]'); if(b){ show(cur+(+b.dataset.nav)); return; } const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); show(+g.dataset.go); } });
+stage.addEventListener('click',(e)=>{ const b=e.target.closest('[data-nav]'); if(b){ show(cur+(+b.dataset.nav)); $('.chapter.active h2', stage).focus({ preventScroll: true }); return; } const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); show(+g.dataset.go); } });
 prev.addEventListener('click',()=>show(cur-1)); next.addEventListener('click',()=>show(cur+1));
 document.addEventListener('keydown',(e)=>{ if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return; if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); });
 window.addEventListener('hashchange',()=>{ const m=location.hash.match(/ch-(\d+)/); if(m) show(+m[1]-1,false); });
