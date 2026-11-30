@@ -40,13 +40,23 @@ The prototype assesses evidence completeness. It does not provide legal advice, 
 
 `site/` is the public, static export served by Netlify (`netlify.toml` points at it, no build step):
 
-- `site/index.html` — the landing page, rendered from `app/page.tsx` with hydration scripts removed
+- `site/index.html` — the standalone public landing page; its source of truth is this HTML, with `site/assets/landing.css` and `site/assets/landing.js`
 - `site/simulation/index.html` — the end-to-end simulation (also the source of `app/simulation/simulation-markup.ts`)
 - `site/thanks/index.html` — confirmation page after the design-partner form
 - The design-partner form posts to Netlify Forms (form name `design-partner`, honeypot field `website`); leads arrive in the Netlify dashboard and by email notification
 - The public site has no link to the prototype; `/workspace` on the public site redirects to the design-partner form (`site/_redirects`). The prototype stays on the ChatGPT Sites platform for design partners only
 
-The app source at the repository root is the ChatGPT Sites / Cloudflare Workers build (D1, R2, ChatGPT identity headers) and is not deployed by Netlify. When the landing page changes, rebuild the app, render `/` and `/thanks` from the production server, and refresh `site/`.
+The app source at the repository root is the ChatGPT Sites / Cloudflare Workers build (D1, R2, ChatGPT identity headers) and is not deployed by Netlify. Edit the public landing page directly in `site/`; do not overwrite it with an export of the older `app/page.tsx`. The existing simulation and thank-you page retain their own styling.
+
+To preview the public site without installing dependencies:
+
+```bash
+npm run preview:site
+```
+
+Open `http://127.0.0.1:4173`. The local server is read-only; it does not save or forward lead submissions. The same form posts natively to Netlify Forms when published, retaining the `design-partner` form name and `website` honeypot. No production deployment is needed for local review.
+
+The landing page contains an illustrative contract-to-milestone animation and keyboard-accessible role views. Playback pauses when hidden or off-screen, supports a pause button, and starts paused for reduced-motion preferences. All example companies, people, amounts and status changes are fictional. The illustrations demonstrate the intended product; they do not implement production role-based authorization, ERP connectors, or customer-contained data processing. These deployment boundaries are explained in the page's product details.
 
 ## Technology
 
