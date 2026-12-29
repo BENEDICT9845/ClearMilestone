@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d29">
+  <title>Schlussraten-Check: Demo mit Beispieldaten | ClearMilestone</title>
+  <meta name="description" content="Sehen Sie an Beispielprojekten, welche Nachweise zwischen Lieferung und Schlussrate fehlen. Oder testen Sie Ihre eigenen Zahlungsbedingungen direkt im Browser.">
+  <meta property="og:title" content="Schlussraten-Check: Demo | ClearMilestone">
+  <meta property="og:description" content="Welche Nachweise fehlen zwischen Lieferung und Schlussrate? Demo mit Beispieldaten, ohne Anmeldung.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/brand.css">
+  <link rel="stylesheet" href="/assets/cm.css">
+  <script src="/assets/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="demo-bar">
+    <div class="container demo-bar-inner">
+      <a class="brand" href="/" aria-label="ClearMilestone Startseite"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
+      <span class="badge">Demo · Beispieldaten</span>
+      <a class="button button-mint button-small" href="/#kontakt">Eigenen Fall besprechen</a>
+    </div>
+  </header>
+
+  <div class="personal" id="personal" hidden>
+    <div class="container"><span id="personal-text"></span></div>
+  </div>
+
+  <main class="container demo-main" id="main">
+    <div class="demo-intro">
+      <div>
+        <h1 id="demo-title">Schlussraten-Check</h1>
+        <p id="demo-sub">Fünf gelieferte Anlagen, fünf offene Schlussraten. Sehen Sie, welcher Nachweis jeweils fehlt und wer ihn beschafft.</p>
+      </div>
+      <button class="linkbtn" id="reset" type="button">Demo zurücksetzen</button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Schritte der Demo">
+      <button class="tab" role="tab" id="tab-list" aria-controls="view-list" aria-selected="true" type="button"><span class="tab-no">1</span>Offene Schlussraten</button>
+      <button class="tab" role="tab" id="tab-detail" aria-controls="view-detail" aria-selected="false" type="button"><span class="tab-no">2</span>Nachweise</button>
+      <button class="tab" role="tab" id="tab-next" aria-controls="view-next" aria-selected="false" type="button"><span class="tab-no">3</span>Nächster Schritt</button>
+      <button class="tab" role="tab" id="tab-try" aria-controls="view-try" aria-selected="false" type="button"><span class="tab-no">★</span><span>Eigene Klausel<span class="tab-label-long"> testen</span></span></button>
+    </div>
+
+    <section class="view" id="view-list" role="tabpanel" aria-labelledby="tab-list"></section>
+    <section class="view" id="view-detail" role="tabpanel" aria-labelledby="tab-detail" hidden></section>
+    <section class="view" id="view-next" role="tabpanel" aria-labelledby="tab-next" hidden></section>
+
+    <section class="view try" id="view-try" role="tabpanel" aria-labelledby="tab-try" hidden>
+      <div class="try-grid">
+        <div>
+          <h2 id="try-title" style="font-size:24px">Ihre Zahlungsbedingungen als Nachweisliste</h2>
+          <p class="hint" style="font-size:14.5px">Fügen Sie den Absatz mit den Zahlungsbedingungen aus einem Vertrag oder aus Ihren Lieferbedingungen ein, auf Deutsch oder Englisch.</p>
+          <label class="sr-only" for="clause-input">Zahlungsbedingungen</label>
+          <textarea id="clause-input" maxlength="4000" spellcheck="false"></textarea>
+          <div class="card-actions">
+            <button class="button button-primary button-small" id="clause-run" type="button">Nachweise ableiten</button>
+            <button class="linkbtn" id="clause-sample" type="button">Beispiel laden</button>
+            <button class="linkbtn" id="clause-vdma" type="button">Beispiel mit Dritteln laden</button>
+          </div>
+          <p class="privacy-line"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3M3 9h14v9H3z"/></svg><span>Die Auswertung läuft vollständig in Ihrem Browser. Ihr Text wird nicht übertragen und nicht gespeichert.</span></p>
+        </div>
+        <div>
+          <div id="try-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="demo-cta">
+      <div>
+        <h3>Wie sieht das bei Ihrer ältesten offenen Schlussrate aus?</h3>
+        <p>Wir gehen einen echten Fall in 90 Minuten gemeinsam durch. Kostenlos, ohne Daten-Upload.</p>
+      </div>
+      <a class="button button-mint" href="/#kontakt">Termin anfragen</a>
+    </div>
+    <p class="hint">Alle Firmen, Personen und Beträge in dieser Demo sind erfunden. ClearMilestone zeigt, welche Nachweise ein Vertrag nennt und ob sie vorliegen. Das ist keine Rechtsberatung und keine Zusage, dass eine Rechnung bezahlt wird.</p>
+  </main>
+
+  <div class="print-root" id="print-root"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 ClearMilestone · Karlsruhe</span>
+      <nav aria-label="Fußzeile"><a href="/">Startseite</a><a href="/vision/">Markt &amp; Vision</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+    </div>
+  </footer>
+  <noscript><p class="container" style="padding:24px 0">Diese Demo benötigt JavaScript.</p></noscript>
+</body>
+</html>

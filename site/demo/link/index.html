@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Persönlichen Demo-Link erstellen | ClearMilestone</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/brand.css">
+  <link rel="stylesheet" href="/assets/cm.css">
+</head>
+<body>
+  <main class="narrow prose">
+    <p class="eyebrow">Intern · nicht verlinkt</p>
+    <h1>Persönlichen Demo-Link erstellen</h1>
+    <p>Der Link öffnet die Demo mit dem Namen des Unternehmens und seinen Zahlungsbedingungen. Die Angaben stehen nur im Link selbst, hinter dem Zeichen #. Sie werden nicht an den Server gesendet und nirgends gespeichert.</p>
+    <p class="todo">Nur öffentlich zugängliche Zahlungsbedingungen verwenden, zum Beispiel aus veröffentlichten Lieferbedingungen.</p>
+    <form class="form" id="builder" style="margin-top:24px">
+      <div class="form-grid">
+        <label class="full">Unternehmen<input id="firma" maxlength="80" required placeholder="Muster Maschinenbau GmbH"></label>
+        <label class="full">Zahlungsbedingungen (Absatz aus den Lieferbedingungen)<textarea id="klausel" maxlength="4000" style="min-height:160px" placeholder="30 % bei Auftragserteilung, 60 % bei Versandbereitschaft, 10 % nach Abnahme."></textarea></label>
+      </div>
+      <button class="button button-primary" type="submit">Link erstellen</button>
+    </form>
+    <div id="result" hidden>
+      <h2>Ihr Link</h2>
+      <p><textarea id="link" readonly style="width:100%;min-height:110px;padding:12px;border:1px solid #c9d6ce;border-radius:8px;font-family:var(--mono);font-size:13px"></textarea></p>
+      <p><button class="button button-ghost button-small" id="copy" type="button">Link kopieren</button> <a class="text-link" id="open" href="#" target="_blank" rel="noopener" style="margin-left:14px">Link öffnen</a> <span class="copied" id="copied" aria-live="polite"></span></p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      function encode(text) {
+        var bytes = new TextEncoder().encode(text), bin = '';
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      document.getElementById('builder').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var firma = document.getElementById('firma').value.trim();
+        var klausel = document.getElementById('klausel').value.trim();
+        if (!firma) return;
+        var url = window.location.origin + '/demo/#firma=' + encodeURIComponent(firma) + (klausel ? '&k=' + encode(klausel) : '');
+        document.getElementById('link').value = url;
+        document.getElementById('open').href = url;
+        document.getElementById('result').hidden = false;
+      });
+      document.getElementById('copy').addEventListener('click', function () {
+        var field = document.getElementById('link');
+        var done = function () { document.getElementById('copied').textContent = 'Kopiert'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(field.value).then(done, function () { field.select(); });
+        else { field.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+      });
+    })();
+  </script>
+</body>
+</html>
