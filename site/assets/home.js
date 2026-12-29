@@ -229,6 +229,10 @@
     initClause();
     initCalc();
     initCounters();
+    // "Exactly this, for my setup": the simulation passes the chosen setup along as ?setup=…
+    var setup = new URLSearchParams(window.location.search).get('setup');
+    var field = document.querySelector('#kontakt [name="payment-blocker"]');
+    if (setup && field && !field.value) field.value = CM.t('Mein Setup: ', 'My setup: ') + setup.slice(0, 200);
     var note = $('local-form-note');
     if (note && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) note.hidden = false;
   });

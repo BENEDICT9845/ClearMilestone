@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102d29">
-  <title data-en="Final payment check: demo | ClearMilestone">Schlussraten-Check: Demo | ClearMilestone</title>
-  <meta name="description" content="Demo mit Beispieldaten: fünf gelieferte Anlagen, fünf offene Schlussraten. Sehen Sie, welcher Nachweis fehlt." data-en-content="Demo with sample data: five delivered machines, five open final payments. See which proof is missing.">
+  <title data-en="Final payment check: simulation | ClearMilestone">Schlussraten-Check: Simulation | ClearMilestone</title>
+  <meta name="description" content="Simulation mit Beispieldaten: vom Problem über die Einrichtung bis zur Fakturafreigabe. Ihre Fakturierung bleibt, wie sie ist." data-en-content="Simulation with sample data: from the problem through setup to the billing release. Your billing stays as it is.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/brand.css">
   <link rel="stylesheet" href="/assets/cm.css">
@@ -17,7 +17,7 @@
   <header class="demo-bar">
     <div class="app-wrap demo-bar-inner">
       <a class="brand" href="/" aria-label="ClearMilestone"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
-      <span class="badge" data-en="Demo · sample data">Demo · Beispieldaten</span>
+      <span class="badge" data-en="Simulation · sample data">Simulation · Beispieldaten</span>
       <div class="lang lang-dark" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
       <a class="button button-mint button-small" href="/#kontakt" data-en="Discuss your case">Eigenen Fall besprechen</a>
     </div>
@@ -25,12 +25,12 @@
   <div class="personal" id="personal" hidden><div class="app-wrap" id="personal-text"></div></div>
 
   <main class="app-wrap app-main" id="main">
-    <section class="cash" id="cash" aria-label="Übersicht" data-en-aria-label="Overview"></section>
-    <div class="app-grid">
-      <aside class="side" id="side" aria-label="Projekte" data-en-aria-label="Projects"></aside>
-      <section class="work" id="work" aria-live="polite"></section>
+    <section class="cash" id="cash" aria-label="Kennzahlen" data-en-aria-label="Key numbers"></section>
+    <div class="plat">
+      <nav class="jnav" id="jnav" aria-label="Ablauf" data-en-aria-label="Journey"></nav>
+      <section class="jmain" id="jmain" aria-live="polite"></section>
     </div>
-    <p class="hint app-foot"><span data-en="All companies, people and amounts are invented. No legal advice, no payment guarantee.">Alle Firmen, Personen und Beträge sind erfunden. Keine Rechtsberatung, keine Zahlungszusage.</span> <a href="/" data-en="Home">Startseite</a> · <a href="/impressum/" data-en="Legal notice">Impressum</a> · <a href="/datenschutz/" data-en="Privacy">Datenschutz</a></p>
+    <p class="hint app-foot"><span data-en="Simulation. All companies, people and amounts are invented. Nothing is sent or connected. No legal advice, no payment guarantee.">Simulation. Alle Firmen, Personen und Beträge sind erfunden. Nichts wird gesendet oder verbunden. Keine Rechtsberatung, keine Zahlungszusage.</span> <a href="/" data-en="Home">Startseite</a> · <a href="/impressum/" data-en="Legal notice">Impressum</a> · <a href="/datenschutz/" data-en="Privacy">Datenschutz</a></p>
   </main>
 
   <div id="modal-root"></div>
