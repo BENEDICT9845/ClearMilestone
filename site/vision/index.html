@@ -4,78 +4,127 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102d29">
-  <title>Markt & Vision | ClearMilestone</title>
-  <meta name="description" content="Warum ClearMilestone bei der Schlussrate im Sondermaschinenbau beginnt: Problem, Technologie, Markt und Stand.">
+  <title data-en="Market & vision | ClearMilestone">Markt & Vision | ClearMilestone</title>
+  <meta name="description" content="Warum ClearMilestone bei der Schlussrate im Sondermaschinenbau beginnt: Problem, Technologie, Markt und Stand." data-en-content="Why ClearMilestone starts with the final payment in special machine building: problem, technology, market and status.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/brand.css">
   <link rel="stylesheet" href="/assets/cm.css">
+  <script src="/assets/core.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="ClearMilestone Startseite"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
-      <div class="header-cta"><a class="button button-ghost button-small" href="/demo/">Demo ansehen</a><a class="button button-primary button-small" href="/#kontakt">Fall besprechen</a></div>
+      <a class="brand" href="/" aria-label="ClearMilestone"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
+      <div class="header-cta">
+        <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+        <a class="button button-ghost button-small" href="/demo/" data-en="Open demo">Demo öffnen</a>
+        <a class="button button-primary button-small" href="/#kontakt" data-en="Discuss a case">Fall besprechen</a>
+      </div>
     </div>
   </header>
   <main class="narrow prose" id="main">
-    <p class="eyebrow">Für Partner, Förderprogramme und Investoren</p>
-    <h1 style="margin-top:14px">Markt &amp; Vision</h1>
-    <p class="lede" style="margin-top:18px">ClearMilestone macht sichtbar, welche Nachweise zwischen einer erbrachten Leistung und ihrer Bezahlung fehlen. Wir beginnen dort, wo es am meisten Geld bindet: bei der Schlussrate im Sondermaschinen- und Anlagenbau.</p>
-
-    <h2>Das Problem</h2>
-    <p>Maschinen und Anlagen werden in Raten bezahlt. Die letzte Rate, häufig 10 % des Auftragswerts, wird erst nach der Abnahme beim Kunden fällig. Dafür verlangt der Vertrag Nachweise: ein unterzeichnetes Protokoll, erledigte Restpunkte, die vollständige Dokumentation. Diese Nachweise liegen verstreut in Projektordnern, und niemand gleicht sie mit dem Vertrag ab.</p>
-    <ul>
-      <li>92 % der befragten Maschinenbauer in Deutschland berichten von verspäteten Zahlungen. Der Anteil der Unternehmen mit Forderungen, die zwischen sechs Monaten und zwei Jahren überfällig sind, stieg in einem Jahr von 15 % auf 31 % (<a href="https://www.coface.de/news-wirtschaftsstudien-insights/zahlungsverzug-bleibt-dauerproblem-der-deutschen-wirtschaft-82-prozent-der-unternehmen-warten-laenger-auf-ihr-geld" rel="noopener">Coface, Zahlungserfahrungsstudie Deutschland 2026</a>).</li>
-      <li>Der Branchenverband VDMA erwartet für 2026 das vierte Jahr mit sinkender Produktion in Folge (<a href="https://www.zerspanung-maschinenmarkt.de/vdma-maschinenbau-auftraege-neubestellungen-produktion-2027-a-4409f3d0dd57237786096531316847d7/" rel="noopener">Maschinenmarkt, Dezember 2026</a>).</li>
-      <li>Rechenbeispiel: Ein Unternehmen mit 30 Mio. € Umsatz, 10 % Schlussraten und 90 Tagen Verspätung hat dauerhaft rund 740.000 € gebunden.</li>
-    </ul>
-    <p>Offen ist, wie groß der Anteil der Verspätungen ist, der auf fehlende Nachweise zurückgeht. Das prüfen wir in den ersten Kundengesprächen und Pilotprojekten.</p>
-
-    <h2>Warum jetzt</h2>
-    <ul>
-      <li><strong>E-Rechnungspflicht.</strong> Ab dem 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 € Vorjahresumsatz Rechnungen an inländische Geschäftskunden als E-Rechnung stellen, ab 2028 alle Unternehmen (<a href="https://www.frankfurt-main.ihk.de/recht/uebersicht-alle-rechtsthemen/steuerrecht/umsatzsteuer-national/e-rechnungspflicht-ab-2025-6055774" rel="noopener">IHK Frankfurt am Main</a>). Finanzabteilungen überarbeiten deshalb gerade ihren Rechnungsprozess. Die Schlussrechnung mit Anzahlungen ist dabei der anspruchsvollste Fall.</li>
-      <li><strong>Druck auf die Liquidität.</strong> Sinkende Produktion und spätere Zahlungen treffen gleichzeitig ein.</li>
-      <li><strong>Technik.</strong> Sprachmodelle können inzwischen gemischte deutsche und englische Verträge, Protokolle und Listen lesen. Vor wenigen Jahren war das nicht zuverlässig möglich. Das ist unsere Einschätzung.</li>
-    </ul>
-
-    <h2>Die Technologie</h2>
-    <p>Der Kern ist eine Nachweis-Engine. Sie übersetzt eine Zahlungsklausel in eine Liste prüfbarer Anforderungen und gleicht die Projektunterlagen damit ab. Jede Aussage verweist auf ihre Quelle.</p>
-    <ol>
-      <li><strong>Lesen:</strong> Die Zahlungsklausel wird gefunden und wörtlich zitiert.</li>
-      <li><strong>Strukturieren:</strong> Aus der Klausel wird eine feste Regel, zum Beispiel „10 % fällig, wenn das Abnahmeprotokoll unterzeichnet und die Dokumentation übergeben ist“.</li>
-      <li><strong>Zuordnen:</strong> Protokolle, Prüfberichte und Mängellisten werden den Anforderungen zugeordnet.</li>
-      <li><strong>Entscheiden:</strong> Eine feste Logik markiert jeden Punkt als belegt, fehlend oder widersprüchlich. Ein Mensch bestätigt das Ergebnis.</li>
-      <li><strong>Handeln:</strong> Eine Seite nennt die Lücke, die verantwortliche Person und den nächsten Schritt.</li>
-    </ol>
-    <p><strong>Die Forschungsfrage:</strong> Kann Software nachvollziehbar entscheiden, ob gemischte deutsche und englische Projektunterlagen eine Zahlungsbedingung belegen? Pilotprojekte liefern dafür einen Testdatensatz aus echten Fällen.</p>
-
-    <h2>Der Markt</h2>
-    <table>
-      <thead><tr><th>Stufe</th><th>Zielgruppe</th><th>Größe</th></tr></thead>
-      <tbody>
-        <tr><td>Einstieg</td><td>Sondermaschinenbauer in Deutschland, zuerst in Baden-Württemberg</td><td>852 Unternehmen, davon 179 in Baden-Württemberg, Stand Dezember 2026 (<a href="https://listflix.de/statistik/sondermaschinenbauunternehmen/" rel="noopener">Listflix</a>)</td></tr>
-        <tr><td>Kernmarkt</td><td>Maschinen- und Anlagenbauer in Deutschland</td><td>10.486 Unternehmen ab fünf Beschäftigten (2024), rund 264 Mrd. € Umsatz im Jahr 2025 (<a href="https://bkvfirmenservice.de/statistiken/maschinenbau-branche-deutschland/" rel="noopener">ZEW und Bundesagentur für Arbeit, zitiert nach BKV</a>)</td></tr>
-        <tr><td>Erweiterung</td><td>Weitere Branchen, die nach Abnahme bezahlt werden: Anlagenbau, Automatisierung, Bauzulieferer, große IT-Projekte. Danach Österreich und die Schweiz.</td><td>noch nicht beziffert</td></tr>
-      </tbody>
-    </table>
-    <p>Der Einstiegsmarkt ist bewusst klein. Er lässt sich Unternehmen für Unternehmen ansprechen, und die Verträge ähneln sich. Wachstum entsteht über drei Wege: ein Preis, der mit der Zahl der Projekte steigt, weitere Branchen mit Abnahme und weitere Länder mit ähnlichen Verträgen.</p>
-
-    <h2>Warum das skaliert</h2>
-    <p>Für jeden Kunden bleibt gleich: die Engine, die Ansichten, der Bericht, fünf Arten von Zahlungsauslösern und rund fünfzehn Arten von Nachweisen. Unterschiedlich sind nur die Verträge und Unterlagen des Kunden. Das sind Daten, kein Code. Im Pilotprojekt gibt es deshalb keine Schnittstellen. Der erste Konnektor zu einem ERP entsteht, wenn drei zahlende Kunden dasselbe System nutzen.</p>
-
-    <h2>Stand</h2>
-    <ul>
-      <li>Öffentliche <a href="/demo/">Demo</a> mit Beispieldaten. Eigene Zahlungsbedingungen lassen sich im Browser testen.</li>
-      <li>Wir suchen die ersten Pilotkunden: Sondermaschinen- und Anlagenbauer mit etwa 50 bis 300 Beschäftigten.</li>
-      <li>Noch nicht vorhanden: Schnittstellen zu ERP-Systemen und der automatische Abgleich echter Projektunterlagen. Beides entsteht mit den ersten Pilotprojekten.</li>
-    </ul>
-    <p style="margin-top:28px"><a class="button button-primary" href="/#kontakt">Kontakt aufnehmen</a></p>
+    <div data-lang="de" lang="de">
+      <p class="eyebrow">Für Partner, Förderprogramme und Investoren</p>
+      <h1 style="margin-top:14px">Markt &amp; Vision</h1>
+      <p class="lede" style="margin-top:18px">ClearMilestone macht sichtbar, welche Nachweise zwischen einer erbrachten Leistung und ihrer Bezahlung fehlen. Wir beginnen dort, wo es am meisten Geld bindet: bei der Schlussrate im Sondermaschinen- und Anlagenbau.</p>
+      <h2>Das Problem</h2>
+      <p>Maschinen und Anlagen werden in Raten bezahlt. Die letzte Rate, häufig 10 % des Auftragswerts, wird erst nach der Abnahme beim Kunden fällig. Dafür verlangt der Vertrag Nachweise: ein unterzeichnetes Protokoll, erledigte Restpunkte, die vollständige Dokumentation. Diese Nachweise liegen verstreut in Projektordnern, und niemand gleicht sie mit dem Vertrag ab.</p>
+      <ul>
+        <li>92 % der befragten Maschinenbauer in Deutschland berichten von verspäteten Zahlungen. Der Anteil der Unternehmen mit Forderungen, die zwischen sechs Monaten und zwei Jahren überfällig sind, stieg in einem Jahr von 15 % auf 31 % (<a href="https://www.coface.de/news-wirtschaftsstudien-insights/zahlungsverzug-bleibt-dauerproblem-der-deutschen-wirtschaft-82-prozent-der-unternehmen-warten-laenger-auf-ihr-geld" rel="noopener">Coface, Zahlungserfahrungsstudie Deutschland 2026</a>).</li>
+        <li>Der Branchenverband VDMA erwartet für 2026 das vierte Jahr mit sinkender Produktion in Folge (<a href="https://www.zerspanung-maschinenmarkt.de/vdma-maschinenbau-auftraege-neubestellungen-produktion-2027-a-4409f3d0dd57237786096531316847d7/" rel="noopener">Maschinenmarkt, Dezember 2026</a>).</li>
+        <li>Rechenbeispiel: Ein Unternehmen mit 30 Mio. € Umsatz, 10 % Schlussraten und 90 Tagen Verspätung hat dauerhaft rund 740.000 € gebunden.</li>
+      </ul>
+      <p>Offen ist, wie groß der Anteil der Verspätungen ist, der auf fehlende Nachweise zurückgeht. Das prüfen wir in den ersten Kundengesprächen und Pilotprojekten.</p>
+      <h2>Warum jetzt</h2>
+      <ul>
+        <li><strong>E-Rechnungspflicht.</strong> Ab dem 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 € Vorjahresumsatz Rechnungen an inländische Geschäftskunden als E-Rechnung stellen, ab 2028 alle Unternehmen (<a href="https://www.frankfurt-main.ihk.de/recht/uebersicht-alle-rechtsthemen/steuerrecht/umsatzsteuer-national/e-rechnungspflicht-ab-2025-6055774" rel="noopener">IHK Frankfurt am Main</a>). Finanzabteilungen überarbeiten deshalb gerade ihren Rechnungsprozess.</li>
+        <li><strong>Druck auf die Liquidität.</strong> Sinkende Produktion und spätere Zahlungen treffen gleichzeitig ein.</li>
+        <li><strong>Technik.</strong> Sprachmodelle können inzwischen gemischte deutsche und englische Verträge, Protokolle und Listen lesen. Das ist unsere Einschätzung.</li>
+      </ul>
+      <h2>Die Technologie</h2>
+      <p>Der Kern ist eine Nachweis-Engine. Sie übersetzt eine Zahlungsklausel in eine Liste prüfbarer Anforderungen und gleicht die Projektunterlagen damit ab. Jede Aussage verweist auf ihre Quelle.</p>
+      <ol>
+        <li><strong>Lesen:</strong> Die Zahlungsklausel wird gefunden und wörtlich zitiert.</li>
+        <li><strong>Strukturieren:</strong> Aus der Klausel wird eine feste Regel.</li>
+        <li><strong>Zuordnen:</strong> Protokolle, Prüfberichte und Mängellisten werden den Anforderungen zugeordnet.</li>
+        <li><strong>Entscheiden:</strong> Eine feste Logik markiert jeden Punkt als belegt, fehlend oder widersprüchlich. Ein Mensch bestätigt das Ergebnis.</li>
+        <li><strong>Handeln:</strong> Eine Seite nennt die Lücke, die verantwortliche Person und den nächsten Schritt.</li>
+      </ol>
+      <p><strong>Die Forschungsfrage:</strong> Kann Software nachvollziehbar entscheiden, ob gemischte deutsche und englische Projektunterlagen eine Zahlungsbedingung belegen? Pilotprojekte liefern dafür einen Testdatensatz aus echten Fällen.</p>
+      <h2>Der Markt</h2>
+      <table>
+        <thead><tr><th>Stufe</th><th>Zielgruppe</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Einstieg</td><td>Sondermaschinenbauer in Deutschland, zuerst in Baden-Württemberg</td><td>852 Unternehmen, davon 179 in Baden-Württemberg, Stand Dezember 2026 (<a href="https://listflix.de/statistik/sondermaschinenbauunternehmen/" rel="noopener">Listflix</a>)</td></tr>
+          <tr><td>Kernmarkt</td><td>Maschinen- und Anlagenbauer in Deutschland</td><td>10.486 Unternehmen ab fünf Beschäftigten (2024), rund 264 Mrd. € Umsatz im Jahr 2025 (<a href="https://bkvfirmenservice.de/statistiken/maschinenbau-branche-deutschland/" rel="noopener">ZEW und Bundesagentur für Arbeit, zitiert nach BKV</a>)</td></tr>
+          <tr><td>Erweiterung</td><td>Weitere Branchen, die nach Abnahme bezahlt werden. Danach Österreich und die Schweiz.</td><td>noch nicht beziffert</td></tr>
+        </tbody>
+      </table>
+      <p>Der Einstiegsmarkt ist bewusst klein. Er lässt sich Unternehmen für Unternehmen ansprechen, und die Verträge ähneln sich. Wachstum entsteht über drei Wege: ein Preis, der mit der Zahl der Projekte steigt, weitere Branchen mit Abnahme und weitere Länder mit ähnlichen Verträgen.</p>
+      <h2>Warum das skaliert</h2>
+      <p>Für jeden Kunden bleibt gleich: die Engine, die Ansichten, der Bericht, wenige Arten von Zahlungsauslösern und Nachweisen. Unterschiedlich sind nur die Verträge und Unterlagen des Kunden. Das sind Daten, kein Code. Der erste ERP-Konnektor entsteht, wenn drei zahlende Kunden dasselbe System nutzen.</p>
+      <h2>Stand</h2>
+      <ul>
+        <li>Öffentliche <a href="/demo/">Demo</a> mit Beispieldaten. Eigene Zahlungsbedingungen lassen sich im Browser testen.</li>
+        <li>Wir suchen die ersten Pilotkunden: Sondermaschinen- und Anlagenbauer mit etwa 50 bis 300 Beschäftigten.</li>
+        <li>Noch nicht vorhanden: ERP-Schnittstellen und der automatische Abgleich echter Projektunterlagen. Beides entsteht mit den ersten Pilotprojekten.</li>
+      </ul>
+      <p style="margin-top:28px"><a class="button button-primary" href="/#kontakt">Kontakt aufnehmen</a></p>
+    </div>
+    <div data-lang="en" lang="en">
+      <p class="eyebrow">For partners, funding programmes and investors</p>
+      <h1 style="margin-top:14px">Market &amp; vision</h1>
+      <p class="lede" style="margin-top:18px">ClearMilestone shows which proofs are missing between work that has been delivered and getting paid for it. We start where it ties up the most money: the final payment in special machine and plant building.</p>
+      <h2>The problem</h2>
+      <p>Machines and plants are paid in instalments. The last one, often 10% of the contract value, only falls due after acceptance at the customer. The contract asks for proofs: a signed protocol, a closed punch list, the complete documentation. These proofs are scattered across project folders, and nobody checks them against the contract.</p>
+      <ul>
+        <li>92% of the machine builders surveyed in Germany report late payments. The share of companies with receivables overdue between six months and two years rose from 15% to 31% within a year (<a href="https://www.coface.de/news-wirtschaftsstudien-insights/zahlungsverzug-bleibt-dauerproblem-der-deutschen-wirtschaft-82-prozent-der-unternehmen-warten-laenger-auf-ihr-geld" rel="noopener">Coface, Germany Payment Survey 2026</a>).</li>
+        <li>The industry association VDMA expects 2026 to be the fourth year in a row with falling production (<a href="https://www.zerspanung-maschinenmarkt.de/vdma-maschinenbau-auftraege-neubestellungen-produktion-2027-a-4409f3d0dd57237786096531316847d7/" rel="noopener">Maschinenmarkt, December 2026</a>).</li>
+        <li>Example: a company with €30M revenue, 10% in final payments and a 90-day delay has about €740,000 tied up permanently.</li>
+      </ul>
+      <p>What we do not know yet is how much of the delay is caused by missing proofs. We are testing that in the first customer conversations and pilots.</p>
+      <h2>Why now</h2>
+      <ul>
+        <li><strong>Mandatory e-invoicing.</strong> From 1 January 2027, companies with more than €800,000 turnover in the previous year must issue e-invoices to business customers in Germany, and from 2028 all companies must (<a href="https://www.frankfurt-main.ihk.de/recht/uebersicht-alle-rechtsthemen/steuerrecht/umsatzsteuer-national/e-rechnungspflicht-ab-2025-6055774" rel="noopener">IHK Frankfurt am Main</a>). Finance teams are reworking their invoicing process right now.</li>
+        <li><strong>Pressure on cash.</strong> Falling production and later payments arrive at the same time.</li>
+        <li><strong>Technology.</strong> Language models can now read mixed German and English contracts, protocols and lists. This is our own assessment.</li>
+      </ul>
+      <h2>The technology</h2>
+      <p>The core is a proof engine. It turns a payment clause into a list of requirements that can be checked, and matches the project documents against it. Every statement points to its source.</p>
+      <ol>
+        <li><strong>Read:</strong> the payment clause is found and quoted word for word.</li>
+        <li><strong>Structure:</strong> the clause becomes a fixed rule.</li>
+        <li><strong>Match:</strong> protocols, test reports and defect lists are assigned to the requirements.</li>
+        <li><strong>Decide:</strong> fixed logic marks each point as proven, missing or contradictory. A person confirms the result.</li>
+        <li><strong>Act:</strong> one page names the gap, the person responsible and the next step.</li>
+      </ol>
+      <p><strong>The research question:</strong> can software decide, in a way people can follow, whether mixed German and English project documents prove a payment condition? Pilots provide a test set of real cases.</p>
+      <h2>The market</h2>
+      <table>
+        <thead><tr><th>Stage</th><th>Target group</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td>Entry</td><td>Special machine builders in Germany, starting in Baden-Württemberg</td><td>852 companies, 179 of them in Baden-Württemberg, as of December 2026 (<a href="https://listflix.de/statistik/sondermaschinenbauunternehmen/" rel="noopener">Listflix</a>)</td></tr>
+          <tr><td>Core market</td><td>Machine and plant builders in Germany</td><td>10,486 companies with five or more employees (2024), about €264bn revenue in 2025 (<a href="https://bkvfirmenservice.de/statistiken/maschinenbau-branche-deutschland/" rel="noopener">ZEW and Federal Employment Agency, as cited by BKV</a>)</td></tr>
+          <tr><td>Expansion</td><td>Other industries that are paid after acceptance. Then Austria and Switzerland.</td><td>not yet sized</td></tr>
+        </tbody>
+      </table>
+      <p>The entry market is small on purpose. It can be approached company by company, and the contracts look alike. Growth comes three ways: a price that rises with the number of projects, more industries that bill on acceptance, and more countries with similar contracts.</p>
+      <h2>Why it scales</h2>
+      <p>The same for every customer: the engine, the screens, the report, and a small set of payment triggers and proof types. Only the customer's contracts and documents differ. That is data, not code. The first ERP connector gets built once three paying customers use the same system.</p>
+      <h2>Status</h2>
+      <ul>
+        <li>Public <a href="/demo/">demo</a> with sample data. You can test your own payment terms in the browser.</li>
+        <li>We are looking for the first pilot customers: special machine and plant builders with about 50 to 300 employees.</li>
+        <li>Not built yet: ERP interfaces and automatic matching of real project documents. Both come with the first pilots.</li>
+      </ul>
+      <p style="margin-top:28px"><a class="button button-primary" href="/#kontakt">Get in touch</a></p>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 ClearMilestone · Karlsruhe</span>
-      <nav aria-label="Fußzeile"><a href="/">Startseite</a><a href="/demo/">Demo</a><a href="/vision/">Markt &amp; Vision</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+      <nav aria-label="Footer"><a href="/" data-en="Home">Startseite</a><a href="/demo/">Demo</a><a href="/details/">Details</a><a href="/vision/" data-en="Market &amp; vision">Markt &amp; Vision</a><a href="/impressum/" data-en="Legal notice">Impressum</a><a href="/datenschutz/" data-en="Privacy">Datenschutz</a></nav>
     </div>
   </footer>
 </body>

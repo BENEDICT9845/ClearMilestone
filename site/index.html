@@ -4,97 +4,94 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102d29">
-  <title>ClearMilestone | Geliefert, aber die Schlussrate fehlt?</title>
-  <meta name="description" content="ClearMilestone zeigt Sondermaschinen- und Anlagenbauern, welcher Nachweis zwischen Lieferung und Schlussrate fehlt und wer ihn beschafft. Demo ohne Anmeldung.">
+  <title data-en="ClearMilestone | Delivered, but the final payment is stuck?">ClearMilestone | Geliefert, aber die Schlussrate fehlt?</title>
+  <meta name="description" content="ClearMilestone zeigt Sondermaschinen- und Anlagenbauern, welcher Nachweis die Schlussrate blockiert. Live testen, ohne Anmeldung." data-en-content="ClearMilestone shows special machine and plant builders which missing proof is blocking the final payment. Try it live, no sign-up.">
   <meta property="og:title" content="ClearMilestone | Geliefert, aber die Schlussrate fehlt?">
-  <meta property="og:description" content="Welcher Nachweis fehlt zwischen Lieferung und Schlussrate? Für Sondermaschinen- und Anlagenbauer. Demo ohne Anmeldung.">
+  <meta property="og:description" content="Welcher Nachweis blockiert Ihre Schlussrate? Live testen, ohne Anmeldung.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/brand.css">
   <link rel="stylesheet" href="/assets/cm.css">
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/core.js"></script>
+  <script src="/assets/clause.js" defer></script>
+  <script src="/assets/home.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="ClearMilestone Startseite"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
-      <nav class="nav" aria-label="Hauptnavigation"><a href="#problem">Problem</a><a href="#loesung">So funktioniert es</a><a href="#pilot">Einstieg</a><a href="#fragen">Fragen</a></nav>
-      <div class="header-cta"><a class="button button-ghost button-small" href="/demo/">Demo ansehen</a><a class="button button-primary button-small" href="#kontakt">Fall besprechen</a></div>
+      <a class="brand" href="/" aria-label="ClearMilestone"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
+      <nav class="nav" aria-label="Navigation"><a href="#klausel" data-en="Try it live">Live testen</a><a href="#rechner" data-en="Calculator">Rechner</a><a href="#start" data-en="Get started">Einstieg</a></nav>
+      <div class="header-cta">
+        <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+        <a class="button button-ghost button-small" href="/demo/" data-en="Open demo">Demo öffnen</a>
+        <a class="button button-primary button-small" href="#start" data-en="Discuss a case">Fall besprechen</a>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="container hero" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">Für Sondermaschinen- und Anlagenbauer</p>
-        <h1 id="hero-title">Geliefert. Aber die letzten <span class="accent">10&nbsp;%</span> fehlen?</h1>
-        <p class="lede">ClearMilestone zeigt für jedes Projekt, welcher Nachweis zwischen Lieferung und Schlussrate fehlt und wer ihn beschafft. Jeder Punkt verweist auf seine Stelle im Vertrag.</p>
-        <div class="hero-actions"><a class="button button-primary" href="/demo/">Demo ansehen</a><a class="button button-ghost" href="#kontakt">Offenen Fall prüfen lassen</a></div>
-        <p class="hero-note">Demo ohne Anmeldung, mit Beispieldaten. Sie können dort auch Ihre eigenen Zahlungsbedingungen testen.</p>
+        <p class="eyebrow" data-en="For special machine and plant builders">Für Sondermaschinen- und Anlagenbauer</p>
+        <h1 id="hero-title"><span data-en="Delivered. But the last">Geliefert. Aber die letzten</span> <span class="accent" data-en="10%">10&nbsp;%</span> <span data-en="is still unpaid?">fehlen?</span></h1>
+        <p class="lede" data-en="See in seconds which missing proof is blocking your final payment.">Sehen Sie in Sekunden, welcher Nachweis Ihre Schlussrate blockiert.</p>
+        <div class="hero-actions"><a class="button button-primary" href="/demo/" data-en="Open the demo">Demo öffnen</a><a class="button button-ghost" href="#klausel" data-en="Test your own terms">Eigene Klausel testen</a></div>
+        <ul class="hero-facts">
+          <li data-en="No sign-up">Ohne Anmeldung</li>
+          <li data-en="No ERP project">Kein ERP-Projekt</li>
+          <li data-en="Sample data">Beispieldaten</li>
+        </ul>
       </div>
-      <figure class="screen" aria-label="Beispielansicht: eine blockierte Schlussrate mit ihren Nachweisen">
-        <div class="screen-head"><strong>Montagelinie BML-4 · Nordwerk Zelltechnik GmbH</strong><span class="pill pill-miss">Schlussrate blockiert</span></div>
-        <div class="screen-body">
-          <div class="kpis">
-            <div class="kpi"><span>Offene Schlussrate</span><strong class="num">195.000 €</strong></div>
-            <div class="kpi"><span>Geliefert seit</span><strong class="num">74 Tagen</strong></div>
-            <div class="kpi"><span>Nachweise</span><strong class="num">3 von 5 vorhanden</strong></div>
-          </div>
-          <div class="split">
-            <div class="panel">
-              <h4>Vertrag § 5.3</h4>
-              <p class="clause">„10 % nach <mark class="is-ok">Endabnahme beim Auftraggeber</mark>, <mark class="is-miss">unterzeichnetem Abnahmeprotokoll</mark> und <mark class="is-miss">Übergabe der vollständigen Dokumentation in deutscher Sprache</mark>.“</p>
-              <p class="clause-source">Quelle: Liefervertrag, Seite 7</p>
-            </div>
-            <div class="panel">
-              <h4>Was der Vertrag verlangt</h4>
-              <div class="checks">
-                <div class="check"><span class="dot" aria-hidden="true"></span><div><strong>Endabnahme durchgeführt</strong><small>Abnahmebericht liegt vor · Projektleitung</small></div></div>
-                <div class="check"><span class="dot" aria-hidden="true"></span><div><strong>Schulung der Bediener</strong><small>Teilnehmerliste unterschrieben · Service</small></div></div>
-                <div class="check"><span class="dot" aria-hidden="true"></span><div><strong>Inbetriebnahmebericht</strong><small>liegt vor · Service</small></div></div>
-                <div class="check is-miss"><span class="dot" aria-hidden="true"></span><div><strong>Abnahmeprotokoll unterschrieben</strong><small>fehlt: Unterschrift des Kunden · zuständig: T. Weber</small></div></div>
-                <div class="check is-miss"><span class="dot" aria-hidden="true"></span><div><strong>Dokumentation auf Deutsch</strong><small>fehlt: 2 von 9 Handbüchern · zuständig: J. Ritter</small></div></div>
-              </div>
-            </div>
-          </div>
-          <p class="hint">Beispiel mit erfundenen Daten.</p>
-        </div>
-      </figure>
+      <div class="story" id="story" aria-live="polite"></div>
     </section>
 
-    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+    <section class="section section-tint" id="klausel" aria-labelledby="live-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Das Problem</p>
-          <h2 id="problem-title">Die Anlage läuft. Die Schlussrate nicht.</h2>
-          <p class="lede">Die letzte Rate hängt selten an der Technik. Sie hängt an einem Protokoll, einer Unterschrift oder zwei Handbüchern. Und niemand sieht das auf einen Blick.</p>
+          <p class="eyebrow">Live</p>
+          <h2 id="live-title" data-en="Your payment terms. A proof list, instantly.">Ihre Zahlungsbedingungen. Sofort als Nachweisliste.</h2>
         </div>
-        <div class="grid-3">
-          <article class="card"><span class="step-no">1</span><h3>Die Bedingung steht auf Seite 7</h3><p>Der Vertrag nennt genau, was vor der Schlussrate vorliegen muss. Im Projektalltag liest das kaum jemand nach.</p></article>
-          <article class="card"><span class="step-no">2</span><h3>Die letzten 10 % gehören niemandem</h3><p>Nach der Inbetriebnahme wechselt die Projektleitung zur nächsten Anlage. Restpunkte und Dokumentation bleiben liegen.</p></article>
-          <article class="card"><span class="step-no">3</span><h3>Die Buchhaltung erfährt es zuletzt</h3><p>Dass etwas fehlt, zeigt sich oft erst, wenn die Rechnung zurückkommt. Dann sind Wochen vergangen.</p></article>
+        <div class="live">
+          <div class="live-in">
+            <label class="sr-only" for="clause-input" data-en="Payment terms">Zahlungsbedingungen</label>
+            <textarea id="clause-input" maxlength="4000" spellcheck="false" placeholder="30 % bei Auftrag, 60 % bei Lieferung, 10 % nach Abnahme …" data-en-placeholder="30% with order, 60% on delivery, 10% after acceptance …"></textarea>
+            <div class="live-samples">
+              <span data-en="Examples:">Beispiele:</span>
+              <button class="chip" type="button" data-sample="de">30 / 60 / 10</button>
+              <button class="chip" type="button" data-sample="thirds" data-en="Thirds">Drittel</button>
+              <button class="chip" type="button" data-sample="en">English</button>
+            </div>
+            <p class="privacy-line"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M5 9V6.5a5 5 0 0 1 10 0V9m-11 0h12v8H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-en="Runs only in your browser. Nothing is sent.">Läuft nur in Ihrem Browser. Nichts wird übertragen.</span></p>
+          </div>
+          <div class="live-out" id="clause-output" aria-live="polite"></div>
         </div>
+      </div>
+    </section>
 
-        <div class="calc" id="rechner" aria-labelledby="calc-title">
+    <section class="section" id="rechner" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-en="Calculator">Rechner</p>
+          <h2 id="calc-title" data-en="What does waiting cost you?">Was kostet das Warten?</h2>
+        </div>
+        <div class="calc">
           <div>
-            <h3 id="calc-title">Wie viel Liquidität ist bei Ihnen gebunden?</h3>
-            <p class="hint" style="margin-bottom:18px">Stellen Sie Ihre eigenen Werte ein.</p>
-            <label for="calc-revenue">Jahresumsatz im Projektgeschäft</label>
-            <div class="calc-row"><input type="range" id="calc-revenue" min="5" max="150" step="5" value="30"><output for="calc-revenue" id="out-revenue">30 Mio. €</output></div>
-            <label for="calc-share">Anteil, der an der Schlussrate hängt</label>
-            <div class="calc-row"><input type="range" id="calc-share" min="5" max="30" step="1" value="10"><output for="calc-share" id="out-share">10 %</output></div>
-            <label for="calc-days">Durchschnittliche Verspätung der Schlussrate</label>
-            <div class="calc-row"><input type="range" id="calc-days" min="15" max="240" step="15" value="90"><output for="calc-days" id="out-days">90 Tage</output></div>
-            <label for="calc-rate">Zinssatz Ihrer Kreditlinie</label>
-            <div class="calc-row"><input type="range" id="calc-rate" min="3" max="12" step="0.5" value="8"><output for="calc-rate" id="out-rate">8 %</output></div>
+            <label for="calc-revenue" data-en="Project revenue per year">Umsatz im Projektgeschäft pro Jahr</label>
+            <div class="calc-row"><input type="range" id="calc-revenue" min="5" max="150" step="5" value="30"><output for="calc-revenue" id="out-revenue"></output></div>
+            <label for="calc-share" data-en="Share held in final payments">Anteil der Schlussraten</label>
+            <div class="calc-row"><input type="range" id="calc-share" min="5" max="30" step="1" value="10"><output for="calc-share" id="out-share"></output></div>
+            <label for="calc-days" data-en="Average delay">Durchschnittliche Verspätung</label>
+            <div class="calc-row"><input type="range" id="calc-days" min="15" max="240" step="15" value="90"><output for="calc-days" id="out-days"></output></div>
+            <label for="calc-rate" data-en="Interest on your credit line">Zins Ihrer Kreditlinie</label>
+            <div class="calc-row"><input type="range" id="calc-rate" min="3" max="12" step="0.5" value="8"><output for="calc-rate" id="out-rate"></output></div>
           </div>
           <div class="calc-result" aria-live="polite">
-            <span>Dauerhaft gebundene Liquidität</span>
-            <strong id="calc-cash">740.000 €</strong>
-            <p>Das kostet etwa <b id="calc-cost">59.000 €</b> Zinsen pro Jahr. Wichtiger ist das Geld selbst: Es fehlt für Material, Löhne und das nächste Projekt.</p>
-            <p class="source" style="color:#9dbbad">Rechenbeispiel: Umsatz × Anteil × Tage ÷ 365.</p>
+            <span data-en="Cash tied up">Gebundene Liquidität</span>
+            <strong id="calc-cash"></strong>
+            <div class="calc-bar" aria-hidden="true"><i id="calc-bar-fill"></i></div>
+            <p><b id="calc-cost"></b> <span data-en="interest per year">Zinsen pro Jahr</span></p>
           </div>
         </div>
       </div>
@@ -103,91 +100,52 @@
     <section class="section section-dark" aria-labelledby="now-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Warum jetzt</p>
-          <h2 id="now-title">Zahlungen kommen später. Und ab 2027 ändert sich die Rechnung.</h2>
+          <p class="eyebrow" data-en="Why now">Warum jetzt</p>
+          <h2 id="now-title" data-en="Payments arrive later. Invoicing changes in 2027.">Zahlungen kommen später. Ab 2027 ändert sich die Rechnung.</h2>
         </div>
-        <div class="grid-3">
-          <article class="card"><p class="stat">92 %</p><p>der befragten Maschinenbauer in Deutschland berichten von verspäteten Zahlungen.</p><p class="source">Quelle: <a href="https://www.coface.de/news-wirtschaftsstudien-insights/zahlungsverzug-bleibt-dauerproblem-der-deutschen-wirtschaft-82-prozent-der-unternehmen-warten-laenger-auf-ihr-geld" rel="noopener">Coface, Zahlungserfahrungsstudie Deutschland 2026</a></p></article>
-          <article class="card"><p class="stat">31 %</p><p>der Maschinenbauer haben Forderungen, die zwischen sechs Monaten und zwei Jahren überfällig sind. Ein Jahr zuvor waren es 15 %.</p><p class="source">Quelle: <a href="https://www.coface.de/news-wirtschaftsstudien-insights/zahlungsverzug-bleibt-dauerproblem-der-deutschen-wirtschaft-82-prozent-der-unternehmen-warten-laenger-auf-ihr-geld" rel="noopener">Coface, Zahlungserfahrungsstudie Deutschland 2026</a></p></article>
-          <article class="card"><p class="stat">1.1.2027</p><p>Die E-Rechnungspflicht beginnt für Unternehmen mit mehr als 800.000 € Vorjahresumsatz. In der Schlussrechnung müssen alle Anzahlungen korrekt abgesetzt sein.</p><p class="source">Quelle: <a href="https://www.frankfurt-main.ihk.de/recht/uebersicht-alle-rechtsthemen/steuerrecht/umsatzsteuer-national/e-rechnungspflicht-ab-2025-6055774" rel="noopener">IHK Frankfurt am Main</a></p></article>
+        <div class="grid-3 stats">
+          <article class="card"><p class="stat"><span data-count="92">92</span><span data-en="%">&nbsp;%</span></p><p data-en="of machine builders report late payments">der Maschinenbauer melden Zahlungsverzug</p><p class="source"><a href="https://www.coface.de/news-wirtschaftsstudien-insights/zahlungsverzug-bleibt-dauerproblem-der-deutschen-wirtschaft-82-prozent-der-unternehmen-warten-laenger-auf-ihr-geld" rel="noopener">Coface 2026</a></p></article>
+          <article class="card"><p class="stat"><span data-count="31">31</span><span data-en="%">&nbsp;%</span></p><p data-en="have receivables overdue for 6 months or more. A year earlier: 15%">haben Forderungen, die 6 Monate oder länger überfällig sind. Vorjahr: 15 %</p><p class="source"><a href="https://www.coface.de/news-wirtschaftsstudien-insights/zahlungsverzug-bleibt-dauerproblem-der-deutschen-wirtschaft-82-prozent-der-unternehmen-warten-laenger-auf-ihr-geld" rel="noopener">Coface 2026</a></p></article>
+          <article class="card"><p class="stat" data-en="1 Jan 2027">1.1.2027</p><p data-en="E-invoicing becomes mandatory above €800,000 turnover">E-Rechnungspflicht ab 800.000 € Umsatz</p><p class="source"><a href="https://www.frankfurt-main.ihk.de/recht/uebersicht-alle-rechtsthemen/steuerrecht/umsatzsteuer-national/e-rechnungspflicht-ab-2025-6055774" rel="noopener">IHK Frankfurt</a></p></article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="loesung" aria-labelledby="solution-title">
+    <section class="section section-tint" id="start" aria-labelledby="start-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">So funktioniert es</p>
-          <h2 id="solution-title">Vom Vertrag zur fälligen Schlussrate in drei Schritten.</h2>
+          <p class="eyebrow" data-en="Get started">Einstieg</p>
+          <h2 id="start-title" data-en="In 90 minutes you know what is missing.">In 90 Minuten wissen Sie, was fehlt.</h2>
         </div>
-        <div class="grid-3">
-          <article class="card"><span class="step-no">1</span><h3>Vertrag lesen</h3><p>ClearMilestone liest die Zahlungsbedingungen und listet auf, welche Nachweise jede Rate verlangt. Jeder Punkt verweist auf seine Stelle im Vertrag.</p></article>
-          <article class="card"><span class="step-no">2</span><h3>Nachweise abgleichen</h3><p>Protokolle, Berichte und Listen aus dem Projektordner werden den Anforderungen zugeordnet. Sie sehen, was vorliegt und was fehlt.</p></article>
-          <article class="card"><span class="step-no">3</span><h3>Lücke schließen</h3><p>Jede Lücke bekommt eine verantwortliche Person. Liegt alles vor, geht die Schlussrechnung raus, auf Wunsch als E-Rechnung mit eingebettetem Abnahmeprotokoll.</p></article>
-        </div>
-        <div class="grid-2">
-          <div class="card"><h3 style="margin-top:0">Was Sie dafür brauchen</h3><ul class="ticks"><li>Verträge und Projektunterlagen als Dateien</li><li>Eine Liste der offenen Posten aus Ihrem ERP, als Excel-Export</li><li>Eine Ansprechperson, etwa zwei Stunden pro Woche</li></ul></div>
-          <div class="card"><h3 style="margin-top:0">Was Sie nicht brauchen</h3><ul class="ticks crosses"><li>Kein IT-Projekt und keine Schnittstelle zu Ihrem ERP</li><li>Keine Änderung an Ihren Abläufen</li><li>Keine Schulung für Ihr Team</li></ul></div>
-        </div>
-        <p style="margin-top:32px"><a class="button button-primary" href="/demo/">In der Demo ausprobieren</a></p>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="pilot" aria-labelledby="pilot-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Einstieg</p>
-          <h2 id="pilot-title">Starten Sie mit einem einzigen offenen Fall.</h2>
-          <p class="lede">Kein Vertrag, kein Aufwand für Ihre IT. Sie sehen an einer echten Schlussrate, ob der Ansatz bei Ihnen trägt.</p>
-        </div>
-        <div class="grid-2">
-          <article class="card"><span class="pill pill-ok pill-plain">Kostenlos</span><h3>Schritt 1: Der 90-Minuten-Check</h3><p>Sie bringen eine Schlussrate mit, auf die Sie schon lange warten. Wir gehen Vertrag, Abnahmeprotokoll und Restpunkteliste gemeinsam an Ihrem Bildschirm durch. Sie behalten eine Seite: was der Vertrag verlangt, was fehlt, wer es erledigt.</p><ul class="ticks"><li>Kein Daten-Upload</li><li>Keine Vorbereitung durch Ihre IT</li><li>Ergebnis am selben Tag</li></ul></article>
-          <article class="card"><span class="pill pill-neutral pill-plain">30 Tage · Festpreis</span><h3>Schritt 2: Das Pilotprojekt</h3><p>Bis zu fünf gelieferte Projekte mit offener Schlussrate. Nach fünf Arbeitstagen ist für jede Rate benannt, was fehlt und wer zuständig ist.</p><ul class="ticks"><li>Festpreis, vorab vereinbart</li><li>Erfolgskriterien schriftlich festgehalten</li><li>Unterlagen auf Wunsch geschwärzt</li></ul></article>
-        </div>
-        <div class="grid-2">
-          <div class="card"><h3 style="margin-top:0">Passt, wenn</h3><ul class="ticks"><li>Sie Sondermaschinen oder Anlagen bauen und beim Kunden in Betrieb nehmen</li><li>die Schlussrate an eine Abnahme gebunden ist</li><li>pro Projekt 50.000 € oder mehr an der letzten Rate hängen</li></ul></div>
-          <div class="card"><h3 style="margin-top:0">Passt nicht, wenn</h3><ul class="ticks crosses"><li>Sie Serienprodukte liefern, die bei Lieferung bezahlt werden</li><li>Ihr Kunde nicht zahlen kann. Fehlende Liquidität beim Kunden lösen wir nicht.</li></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="fragen" aria-labelledby="faq-title">
-      <div class="narrow">
-        <p class="eyebrow">Fragen</p>
-        <h2 id="faq-title" style="margin-top:14px">Was Sie vorher wissen sollten.</h2>
-        <div class="faq">
-          <details><summary>Müssen wir Daten hochladen?</summary><p>Für den 90-Minuten-Check nicht. Sie zeigen die Unterlagen an Ihrem Bildschirm. Im Pilotprojekt vereinbaren wir vorab schriftlich, welche Unterlagen wir erhalten, auf Wunsch geschwärzt, und wann sie gelöscht werden.</p></details>
-          <details><summary>Ersetzt das unser ERP oder unser Projektmanagement?</summary><p>Nein. Ihr ERP führt den Zahlungsplan. ClearMilestone prüft, ob die Nachweise vorliegen, die der Vertrag für die Zahlung nennt. In Ihren Systemen wird nichts geändert.</p></details>
-          <details><summary>Ist das Rechtsberatung?</summary><p>Nein. ClearMilestone zeigt, welche Nachweise der Vertrag nennt und ob sie vorliegen. Ob ein Anspruch besteht, beurteilt Ihre Rechtsberatung. Wir geben keine Zusage, dass ein Kunde zahlt.</p></details>
-          <details><summary>Was hat das mit der E-Rechnung zu tun?</summary><p>Ab dem 1. Januar 2027 gilt die E-Rechnungspflicht für Rechnungen an inländische Geschäftskunden, zunächst für Unternehmen mit mehr als 800.000 € Vorjahresumsatz. Die Schlussrechnung ist dabei der anspruchsvollste Fall, weil alle Anzahlungen korrekt abgesetzt sein müssen. Liegen die Nachweise vor, kann die Schlussrechnung als E-Rechnung mit eingebettetem Abnahmeprotokoll erstellt werden. Für Rechnungen an Kunden im Ausland gilt die Pflicht nicht.</p></details>
-          <details><summary>Wie weit ist das Produkt?</summary><p>ClearMilestone ist in Entwicklung. Die Demo zeigt den Ablauf mit Beispieldaten. Im Pilotprojekt arbeiten wir mit Ihren Unterlagen, und jedes Ergebnis wird von einem Menschen geprüft, bevor Sie es erhalten.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="kontakt" aria-labelledby="contact-title">
-      <div class="container contact">
-        <div>
-          <p class="eyebrow">Kontakt</p>
-          <h2 id="contact-title" style="margin-top:14px">Welche Schlussrate ist bei Ihnen am längsten offen?</h2>
-          <p class="lede" style="margin-top:18px">Schreiben Sie uns kurz. Wir melden uns mit einem Terminvorschlag für den 90-Minuten-Check.</p>
-          <ul class="ticks" style="margin-top:22px"><li>Kostenlos und ohne Verpflichtung</li><li>An Ihrem Bildschirm, ohne Daten-Upload</li><li>Sie behalten die Nachweisübersicht</li></ul>
-          <p style="margin-top:26px"><a class="text-link" href="/demo/">Erst die Demo ansehen</a></p>
-        </div>
-        <form class="form" name="design-partner" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
-          <input type="hidden" name="form-name" value="design-partner">
-          <p hidden aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></p>
-          <div class="form-grid">
-            <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
-            <label>Geschäftliche E-Mail<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
-            <label>Unternehmen<input name="company" autocomplete="organization" required maxlength="180"></label>
-            <label>Ihre Rolle<span class="optional">optional</span><input name="role" autocomplete="organization-title" maxlength="160" placeholder="z. B. Kaufmännische Leitung"></label>
-            <label class="full">Um welche Schlussrate geht es?<span class="optional">optional</span><textarea name="payment-blocker" maxlength="1500" placeholder="Zum Beispiel: Anlage seit drei Monaten in Betrieb, Abnahmeprotokoll noch nicht unterschrieben."></textarea></label>
+        <div class="start">
+          <div class="steps">
+            <article class="step-card">
+              <span class="step-no">1</span>
+              <div><h3 data-en="90-minute check">90-Minuten-Check</h3><span class="pill pill-ok pill-plain" data-en="Free">Kostenlos</span>
+                <ul class="ticks"><li data-en="One stuck final payment">Eine offene Schlussrate</li><li data-en="On your screen, no upload">An Ihrem Bildschirm, kein Upload</li><li data-en="You keep a one-page result">Sie behalten eine Seite Ergebnis</li></ul></div>
+            </article>
+            <article class="step-card">
+              <span class="step-no">2</span>
+              <div><h3 data-en="Pilot, 30 days">Pilot, 30 Tage</h3><span class="pill pill-neutral pill-plain" data-en="Fixed price">Festpreis</span>
+                <ul class="ticks"><li data-en="Up to 5 projects">Bis zu 5 Projekte</li><li data-en="No IT project">Kein IT-Projekt</li><li data-en="Success criteria in writing">Erfolgskriterien schriftlich</li></ul></div>
+            </article>
+            <p><a class="text-link" href="/details/" data-en="Details and questions">Details und Fragen</a></p>
           </div>
-          <label class="consent"><input type="checkbox" name="contact-consent" required><span>Ich bin einverstanden, dass ClearMilestone diese Angaben nutzt, um mich zu meiner Anfrage zu kontaktieren. Details stehen in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
-          <button class="button button-primary" type="submit">Check anfragen</button>
-          <p class="form-note" id="local-form-note" hidden>Lokale Vorschau: Anfragen werden nur auf der veröffentlichten Seite gespeichert.</p>
-        </form>
+          <form class="form" id="kontakt" name="design-partner" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
+            <input type="hidden" name="form-name" value="design-partner">
+            <p hidden aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></p>
+            <h3 data-en="Which final payment has been open the longest?">Welche Schlussrate ist am längsten offen?</h3>
+            <div class="form-grid">
+              <label><span data-en="Name">Name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+              <label><span data-en="Work email">Geschäftliche E-Mail</span><input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+              <label class="full"><span data-en="Company">Unternehmen</span><input name="company" autocomplete="organization" required maxlength="180"></label>
+              <label class="full"><span data-en="Your case">Ihr Fall</span><span class="optional" data-en="optional">optional</span><textarea name="payment-blocker" maxlength="1500" placeholder="Anlage seit drei Monaten in Betrieb, Protokoll nicht unterschrieben." data-en-placeholder="Machine running for three months, protocol still unsigned."></textarea></label>
+            </div>
+            <label class="consent"><input type="checkbox" name="contact-consent" required><span><span data-en="ClearMilestone may contact me about this request.">ClearMilestone darf mich zu dieser Anfrage kontaktieren.</span> <a href="/datenschutz/" data-en="Privacy">Datenschutz</a></span></label>
+            <button class="button button-primary" type="submit" data-en="Request the check">Check anfragen</button>
+            <p class="form-note" id="local-form-note" hidden data-en="Local preview: nothing is saved here.">Lokale Vorschau: Hier wird nichts gespeichert.</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -196,9 +154,9 @@
     <div class="container">
       <div class="footer-inner">
         <span>© 2026 ClearMilestone · Karlsruhe</span>
-        <nav aria-label="Fußzeile"><a href="/demo/">Demo</a><a href="/vision/">Markt &amp; Vision</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+        <nav aria-label="Footer"><a href="/demo/">Demo</a><a href="/details/">Details</a><a href="/vision/" data-en="Market &amp; vision">Markt &amp; Vision</a><a href="/impressum/" data-en="Legal notice">Impressum</a><a href="/datenschutz/" data-en="Privacy">Datenschutz</a></nav>
       </div>
-      <p class="footer-note">ClearMilestone ist in Entwicklung. Die Beispiele auf dieser Seite sind erfunden. ClearMilestone leistet keine Rechtsberatung und gibt keine Zusage, dass eine Rechnung bezahlt wird.</p>
+      <p class="footer-note" data-en="In development. All examples are invented. No legal advice, no payment guarantee.">In Entwicklung. Alle Beispiele sind erfunden. Keine Rechtsberatung, keine Zahlungszusage.</p>
     </div>
   </footer>
 </body>

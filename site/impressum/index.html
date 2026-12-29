@@ -5,38 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102d29">
   <meta name="robots" content="noindex">
-  <title>Impressum | ClearMilestone</title>
-  <meta name="description" content="Impressum von ClearMilestone.">
+  <title data-en="Legal notice | ClearMilestone">Impressum | ClearMilestone</title>
+  <meta name="description" content="Impressum von ClearMilestone." data-en-content="Legal notice of ClearMilestone.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/brand.css">
   <link rel="stylesheet" href="/assets/cm.css">
+  <script src="/assets/core.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="ClearMilestone Startseite"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
-      <div class="header-cta"><a class="button button-ghost button-small" href="/demo/">Demo ansehen</a><a class="button button-primary button-small" href="/#kontakt">Fall besprechen</a></div>
+      <a class="brand" href="/" aria-label="ClearMilestone"><img class="brand-symbol" src="/assets/brand-mark.svg" width="32" height="36" alt=""><span>ClearMilestone<span class="brand-period">.</span></span></a>
+      <div class="header-cta">
+        <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+        <a class="button button-ghost button-small" href="/demo/" data-en="Open demo">Demo öffnen</a>
+        <a class="button button-primary button-small" href="/#kontakt" data-en="Discuss a case">Fall besprechen</a>
+      </div>
     </div>
   </header>
   <main class="narrow prose" id="main">
-    <h1>Impressum</h1>
-    <p class="todo">Entwurf. Vor der Veröffentlichung die markierten Angaben ausfüllen und prüfen lassen.</p>
-    <h2>Angaben gemäß § 5 DDG</h2>
-    <p><span class="fill">[Vor- und Nachname oder Firma mit Rechtsform]</span><br><span class="fill">[Straße und Hausnummer]</span><br><span class="fill">[PLZ Ort]</span><br>Deutschland</p>
-    <h2>Kontakt</h2>
-    <p>E-Mail: <span class="fill">[E-Mail-Adresse]</span><br>Telefon: <span class="fill">[optional]</span></p>
-    <h2>Umsatzsteuer</h2>
-    <p><span class="fill">[Umsatzsteuer-Identifikationsnummer, falls vorhanden. Sonst diesen Abschnitt entfernen.]</span></p>
-    <h2>Verantwortlich für den Inhalt</h2>
-    <p><span class="fill">[Name und Anschrift wie oben]</span></p>
-    <h2>Hinweis</h2>
-    <p>ClearMilestone ist in Entwicklung. Die Inhalte dieser Website sind keine Rechtsberatung. Beispiele und Demodaten sind erfunden.</p>
+    <div data-lang="de" lang="de">
+      <h1>Impressum</h1>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>Prajwal Benedict A<br>ClearMilestone<br>Klosterweg 28<br>76131 Karlsruhe<br>Deutschland</p>
+      <h2>Kontakt</h2>
+      <p>E-Mail: <a href="mailto:benedictprajwal.business@gmail.com">benedictprajwal.business@gmail.com</a><br>Telefon / WhatsApp: +49 1551 1069450</p>
+      <h2>Mitgründerin</h2>
+      <p>Kartini Vijian<br>Stuttgart, Deutschland<br>E-Mail: <a href="mailto:KartiniVj@gmail.com">KartiniVj@gmail.com</a></p>
+      <h2>Umsatzsteuer</h2>
+      <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>Prajwal Benedict A, Anschrift wie oben.</p>
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h2>Hinweis</h2>
+      <p>ClearMilestone ist in Entwicklung. Beispiele und Demodaten auf dieser Website sind erfunden. Die Inhalte sind keine Rechtsberatung.</p>
+    </div>
+    <div data-lang="en" lang="en">
+      <h1>Legal notice</h1>
+      <h2>Information under § 5 DDG (German Digital Services Act)</h2>
+      <p>Prajwal Benedict A<br>ClearMilestone<br>Klosterweg 28<br>76131 Karlsruhe<br>Germany</p>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:benedictprajwal.business@gmail.com">benedictprajwal.business@gmail.com</a><br>Phone / WhatsApp: +49 1551 1069450</p>
+      <h2>Co-founder</h2>
+      <p>Kartini Vijian<br>Stuttgart, Germany<br>Email: <a href="mailto:KartiniVj@gmail.com">KartiniVj@gmail.com</a></p>
+      <h2>VAT</h2>
+      <p>No VAT is charged, under the small-business rule in § 19 UStG.</p>
+      <h2>Responsible for content under § 18 (2) MStV</h2>
+      <p>Prajwal Benedict A, address as above.</p>
+      <h2>Consumer dispute resolution</h2>
+      <p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+      <h2>Note</h2>
+      <p>ClearMilestone is in development. Examples and demo data on this website are invented. The content is not legal advice.</p>
+      <p class="hint">The German version of this page is the binding one.</p>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 ClearMilestone · Karlsruhe</span>
-      <nav aria-label="Fußzeile"><a href="/">Startseite</a><a href="/demo/">Demo</a><a href="/vision/">Markt &amp; Vision</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+      <nav aria-label="Footer"><a href="/" data-en="Home">Startseite</a><a href="/demo/">Demo</a><a href="/details/">Details</a><a href="/vision/" data-en="Market &amp; vision">Markt &amp; Vision</a><a href="/impressum/" data-en="Legal notice">Impressum</a><a href="/datenschutz/" data-en="Privacy">Datenschutz</a></nav>
     </div>
   </footer>
 </body>

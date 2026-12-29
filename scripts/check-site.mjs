@@ -1,15 +1,15 @@
-// Checks the public demo's payment-clause reader (site/assets/demo.js) against known clauses.
+// Checks the public demo's payment-clause reader (site/assets/clause.js) against known clauses.
 // Run: npm run check:site
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const code = readFileSync(fileURLToPath(new URL('../site/assets/demo.js', import.meta.url)), 'utf8');
-const window = { location: { search: '', hash: '' } };
-const context = { window, document: { addEventListener() {} }, Intl, URLSearchParams, console, setTimeout };
+const code = readFileSync(fileURLToPath(new URL('../site/assets/clause.js', import.meta.url)), 'utf8');
+const window = {};
+const context = { window, console };
 vm.createContext(context);
 vm.runInContext(code, context);
-const parse = window.__cmParseClause;
+const parse = window.CM.clause.parse;
 
 // [name, clause, expected "share:trigger" per payment, index of the final payment]
 const cases = [

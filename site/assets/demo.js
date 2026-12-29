@@ -1,486 +1,389 @@
-/* ClearMilestone Schlussraten-Check: public demo.
-   Everything runs in the browser. No network calls, no storage. All project data below is fictional. */
+/* ClearMilestone Schlussraten-Check: public demo app.
+   Everything runs in the browser. No network calls. All project data below is invented.
+   Nothing is really sent: requests and tasks are simulated with a short delay. */
 (function () {
   'use strict';
-
-  /* ---------- helpers ---------- */
-  var nf = new Intl.NumberFormat('de-DE');
-  function eur(n) { return nf.format(Math.round(n)) + ' €'; }
+  var CM = window.CM, h = CM.h, t = CM.t;
   function $(id) { return document.getElementById(id); }
-  function h(tag, attrs) {
-    var el = document.createElement(tag);
-    if (attrs) {
-      Object.keys(attrs).forEach(function (key) {
-        var value = attrs[key];
-        if (value === null || value === undefined || value === false) return;
-        if (key === 'class') el.className = value;
-        else if (key === 'text') el.textContent = value;
-        else if (key.slice(0, 2) === 'on') el.addEventListener(key.slice(2), value);
-        else el.setAttribute(key, value === true ? '' : value);
-      });
-    }
-    for (var i = 2; i < arguments.length; i++) {
-      var kid = arguments[i];
-      if (kid === null || kid === undefined || kid === false) continue;
-      if (Array.isArray(kid)) kid.forEach(function (k) { if (k) el.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); });
-      else el.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
-    }
-    return el;
-  }
-  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function L(de, en) { return { de: de, en: en }; }
+  function P(label, ok, detail, owner, side, ask) { return { label: label, ok: ok, detail: detail, owner: owner, side: side, ask: ask }; }
   function dateInDays(days) {
     var d = new Date();
     d.setDate(d.getDate() + days);
-    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    return d.toLocaleDateString(CM.lang === 'en' ? 'en-GB' : 'de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
 
-  /* ---------- fictional sample data ---------- */
-  // clause: array of plain strings and [text, proofIndex] pairs that link a phrase to a proof.
+  /* ---------- invented sample data ---------- */
+  // clause: plain strings and [text, proofIndex] pairs that link a phrase to a proof.
   var PROJECTS = [
     {
-      id: 'bml4', name: 'Montagelinie BML-4', customer: 'Nordwerk Zelltechnik GmbH', amount: 195000, days: 74,
-      ref: '§ 5.3', source: 'Liefervertrag, Seite 7',
-      clause: ['„10 % nach ', ['Endabnahme beim Auftraggeber', 0], ', ', ['unterzeichnetem Abnahmeprotokoll', 3], ' und ', ['Übergabe der vollständigen Dokumentation in deutscher Sprache', 4], '. ', ['Die Bediener sind vorher zu schulen', 1], '.“'],
+      id: 'bml4', name: L('Montagelinie BML-4', 'Assembly line BML-4'), customer: 'Nordwerk Zelltechnik GmbH', amount: 195000, days: 74,
+      ref: '§ 5.3', source: L('Liefervertrag · Seite 7', 'Supply contract · page 7'),
+      clause: {
+        de: ['10 % nach ', ['Endabnahme beim Auftraggeber', 0], ', ', ['unterzeichnetem Abnahmeprotokoll', 3], ' und ', ['Übergabe der vollständigen Dokumentation in deutscher Sprache', 4], '. ', ['Die Bediener sind vorher zu schulen', 1], '.'],
+        en: ['10% after ', ['final acceptance at the customer’s site', 0], ', ', ['signed acceptance protocol', 3], ' and ', ['handover of the complete documentation in German', 4], '. ', ['Operators must be trained beforehand', 1], '.']
+      },
       proofs: [
-        { label: 'Endabnahme durchgeführt', ok: true, detail: 'Abnahmebericht liegt vor', owner: 'Projektleitung' },
-        { label: 'Schulung der Bediener', ok: true, detail: 'Teilnehmerliste unterschrieben', owner: 'Service' },
-        { label: 'Inbetriebnahmebericht', ok: true, detail: 'liegt vor', owner: 'Service' },
-        { label: 'Abnahmeprotokoll unterschrieben', ok: false, detail: 'Unterschrift des Kunden fehlt', owner: 'T. Weber, Projektleitung', side: 'kunde', ask: 'Unterschrift auf dem Abnahmeprotokoll der Endabnahme' },
-        { label: 'Dokumentation auf Deutsch', ok: false, detail: '2 von 9 Handbüchern liegen nur auf Englisch vor', owner: 'J. Ritter, Technische Dokumentation', side: 'intern', task: 'die zwei fehlenden Handbücher auf Deutsch' }
+        P(L('Endabnahme durchgeführt', 'Final acceptance carried out'), true, L('Abnahmebericht liegt vor', 'Acceptance report on file'), L('Projektleitung', 'Project management')),
+        P(L('Schulung der Bediener', 'Operator training'), true, L('Teilnehmerliste unterschrieben', 'Attendance list signed'), L('Service', 'Service')),
+        P(L('Inbetriebnahmebericht', 'Commissioning report'), true, L('liegt vor', 'on file'), L('Service', 'Service')),
+        P(L('Abnahmeprotokoll unterschrieben', 'Acceptance protocol signed'), false, L('Unterschrift des Kunden fehlt', 'Customer signature missing'), L('T. Weber, Projektleitung', 'T. Weber, project management'), 'customer', L('die Unterschrift auf dem Abnahmeprotokoll der Endabnahme', 'the signature on the final acceptance protocol')),
+        P(L('Dokumentation auf Deutsch', 'Documentation in German'), false, L('2 von 9 Handbüchern nur auf Englisch', '2 of 9 manuals exist only in English'), L('J. Ritter, Technische Dokumentation', 'J. Ritter, technical documentation'), 'internal')
       ]
     },
     {
-      id: 'px2', name: 'Prüfstand PX-2', customer: 'Tarvik Antriebe GmbH', amount: 148000, days: 51,
-      ref: '§ 7.2', source: 'Bestellung mit Anlage 2, Seite 3',
-      clause: ['„10 % nach erfolgreicher Endabnahme. Die Abnahme gilt als erfolgt, wenn das ', ['Abnahmeprotokoll unterzeichnet', 1], ' ist, der ', ['Leistungstest nach Anlage 2', 0], ' bestanden ist und ', ['alle Restpunkte erledigt oder schriftlich akzeptiert', 3], ' sind. ', ['Die Dokumentation ist zu übergeben', 2], '.“'],
+      id: 'px2', name: L('Prüfstand PX-2', 'Test bench PX-2'), customer: 'Tarvik Antriebe GmbH', amount: 148000, days: 51,
+      ref: '§ 7.2', source: L('Bestellung mit Anlage 2 · Seite 3', 'Purchase order with Annex 2 · page 3'),
+      clause: {
+        de: ['10 % nach erfolgreicher Endabnahme. Die Abnahme gilt als erfolgt, wenn das ', ['Abnahmeprotokoll unterzeichnet', 1], ' ist, der ', ['Leistungstest nach Anlage 2', 0], ' bestanden ist und ', ['alle Restpunkte erledigt oder schriftlich akzeptiert', 3], ' sind. ', ['Die Dokumentation ist zu übergeben', 2], '.'],
+        en: ['10% after successful final acceptance. Acceptance is complete once the ', ['acceptance protocol is signed', 1], ', the ', ['performance test under Annex 2', 0], ' is passed and ', ['all punch list items are closed or accepted in writing', 3], '. ', ['The documentation must be handed over', 2], '.']
+      },
       proofs: [
-        { label: 'Leistungstest bestanden', ok: true, detail: 'Prüfbericht nach Anlage 2', owner: 'Inbetriebnahme' },
-        { label: 'Abnahmeprotokoll unterschrieben', ok: true, detail: 'unter Vorbehalt der Restpunkte', owner: 'Projektleitung' },
-        { label: 'Dokumentation übergeben', ok: true, detail: 'Übergabe bestätigt', owner: 'Technische Dokumentation' },
-        { label: 'Restpunkte erledigt', ok: false, detail: '3 von 14 Restpunkten sind offen', owner: 'M. Brandt, Service', side: 'intern', task: 'die drei offenen Restpunkte' }
+        P(L('Leistungstest bestanden', 'Performance test passed'), true, L('Prüfbericht nach Anlage 2', 'Test report under Annex 2'), L('Inbetriebnahme', 'Commissioning')),
+        P(L('Abnahmeprotokoll unterschrieben', 'Acceptance protocol signed'), true, L('unter Vorbehalt der Restpunkte', 'subject to the punch list'), L('Projektleitung', 'Project management')),
+        P(L('Dokumentation übergeben', 'Documentation handed over'), true, L('Übergabe bestätigt', 'Handover confirmed'), L('Technische Dokumentation', 'Technical documentation')),
+        P(L('Restpunkte erledigt', 'Punch list closed'), false, L('3 von 14 Restpunkten offen', '3 of 14 punch list items open'), L('M. Brandt, Service', 'M. Brandt, service'), 'internal')
       ]
     },
     {
-      id: 'vl7', name: 'Verpackungslinie VL-7', customer: 'Feinkost Lindhof GmbH', amount: 122000, days: 33,
-      ref: 'Ziffer 4.4', source: 'Liefervertrag, Seite 5',
-      clause: ['„Schlusszahlung von 10 % nach Abnahme der Linie mit ', ['nachgewiesener Ausbringung von 120 Packungen pro Minute über 8 Stunden', 2], ', Übergabe der ', ['CE-Konformitätserklärung', 3], ' und der ', ['Dokumentation', 4], '. ', ['Montage', 0], ' und ', ['Inbetriebnahme', 1], ' müssen abgeschlossen sein.“'],
+      id: 'vl7', name: L('Verpackungslinie VL-7', 'Packaging line VL-7'), customer: 'Feinkost Lindhof GmbH', amount: 122000, days: 33,
+      ref: L('Ziffer 4.4', 'Clause 4.4'), source: L('Liefervertrag · Seite 5', 'Supply contract · page 5'),
+      clause: {
+        de: ['Schlusszahlung von 10 % nach Abnahme der Linie mit ', ['nachgewiesener Ausbringung von 120 Packungen pro Minute über 8 Stunden', 2], ', Übergabe der ', ['CE-Konformitätserklärung', 3], ' und der ', ['Dokumentation', 4], '. ', ['Montage', 0], ' und ', ['Inbetriebnahme', 1], ' müssen abgeschlossen sein.'],
+        en: ['Final payment of 10% after acceptance of the line with ', ['proven output of 120 packs per minute over 8 hours', 2], ', handover of the ', ['CE declaration of conformity', 3], ' and the ', ['documentation', 4], '. ', ['Installation', 0], ' and ', ['commissioning', 1], ' must be complete.']
+      },
       proofs: [
-        { label: 'Montage abgeschlossen', ok: true, detail: 'Montagebericht liegt vor', owner: 'Montage' },
-        { label: 'Inbetriebnahme abgeschlossen', ok: true, detail: 'Inbetriebnahmeprotokoll liegt vor', owner: 'Inbetriebnahme' },
-        { label: 'Leistungsnachweis 120 Packungen pro Minute', ok: false, detail: 'Testlauf erreichte 112 pro Minute', owner: 'S. Aydin, Inbetriebnahme', side: 'intern', task: 'den Leistungsnachweis mit 120 Packungen pro Minute' },
-        { label: 'CE-Konformitätserklärung', ok: false, detail: 'Entwurf, noch nicht unterzeichnet', owner: 'K. Hofmann, Konstruktion', side: 'intern', task: 'die unterzeichnete CE-Konformitätserklärung' },
-        { label: 'Dokumentation übergeben', ok: false, detail: 'Wartungsplan fehlt', owner: 'J. Ritter, Technische Dokumentation', side: 'intern', task: 'den fehlenden Wartungsplan' }
+        P(L('Montage abgeschlossen', 'Installation complete'), true, L('Montagebericht liegt vor', 'Installation report on file'), L('Montage', 'Installation')),
+        P(L('Inbetriebnahme abgeschlossen', 'Commissioning complete'), true, L('Protokoll liegt vor', 'Protocol on file'), L('Inbetriebnahme', 'Commissioning')),
+        P(L('Leistungsnachweis 120 pro Minute', 'Performance proof, 120 per minute'), false, L('Testlauf erreichte 112 pro Minute', 'Test run reached 112 per minute'), L('S. Aydin, Inbetriebnahme', 'S. Aydin, commissioning'), 'internal'),
+        P(L('CE-Konformitätserklärung', 'CE declaration of conformity'), false, L('Entwurf, nicht unterzeichnet', 'Draft, not signed'), L('K. Hofmann, Konstruktion', 'K. Hofmann, engineering'), 'internal'),
+        P(L('Dokumentation übergeben', 'Documentation handed over'), false, L('Wartungsplan fehlt', 'Maintenance plan missing'), L('J. Ritter, Technische Dokumentation', 'J. Ritter, technical documentation'), 'internal')
       ]
     },
     {
-      id: 'rz12', name: 'Roboterzelle RZ-12', customer: 'Metallform Brenz GmbH', amount: 87000, days: 22,
-      ref: '§ 6.1', source: 'Auftragsbestätigung, Seite 2',
-      clause: ['„10 % nach ', ['Endabnahme beim Kunden', 2], ' und ', ['Schulung des Bedienpersonals', 3], ', spätestens jedoch 60 Tage nach ', ['Lieferung', 0], ', sofern die Verzögerung nicht vom Lieferanten zu vertreten ist. ', ['Die Zelle ist vorher in Betrieb zu nehmen', 1], '.“'],
-      note: 'Der Vertrag nennt eine Frist: spätestens 60 Tage nach Lieferung. Die Lieferung liegt 22 Tage zurück. Ob und wann die Frist greift, sollte Ihre Rechtsberatung prüfen.',
+      id: 'rz12', name: L('Roboterzelle RZ-12', 'Robot cell RZ-12'), customer: 'Metallform Brenz GmbH', amount: 87000, days: 22,
+      ref: '§ 6.1', source: L('Auftragsbestätigung · Seite 2', 'Order confirmation · page 2'),
+      clause: {
+        de: ['10 % nach ', ['Endabnahme beim Kunden', 2], ' und ', ['Schulung des Bedienpersonals', 3], ', spätestens jedoch 60 Tage nach ', ['Lieferung', 0], ', sofern die Verzögerung nicht vom Lieferanten zu vertreten ist. ', ['Die Zelle ist vorher in Betrieb zu nehmen', 1], '.'],
+        en: ['10% after ', ['final acceptance at the customer', 2], ' and ', ['training of the operating staff', 3], ', but no later than 60 days after ', ['delivery', 0], ', unless the supplier is responsible for the delay. ', ['The cell must be commissioned beforehand', 1], '.']
+      },
+      note: L('Der Vertrag nennt eine Frist: 60 Tage nach Lieferung. Ob sie greift, prüft Ihre Rechtsberatung.', 'The contract names a deadline: 60 days after delivery. Whether it applies is a question for your lawyer.'),
       proofs: [
-        { label: 'Lieferung quittiert', ok: true, detail: 'Lieferschein unterschrieben', owner: 'Versand' },
-        { label: 'Inbetriebnahme abgeschlossen', ok: true, detail: 'Inbetriebnahmeprotokoll liegt vor', owner: 'Service' },
-        { label: 'Abnahmeprotokoll unterschrieben', ok: false, detail: 'Kunde hat den Abnahmetermin zweimal verschoben', owner: 'T. Weber, Projektleitung', side: 'kunde', ask: 'ein verbindlicher Termin für die Endabnahme' },
-        { label: 'Schulungsnachweis', ok: false, detail: 'Schulung fand statt, Teilnehmerliste ist nicht unterschrieben', owner: 'M. Brandt, Service', side: 'kunde', ask: 'Unterschriften auf der Teilnehmerliste der Bedienerschulung' }
+        P(L('Lieferung quittiert', 'Delivery confirmed'), true, L('Lieferschein unterschrieben', 'Delivery note signed'), L('Versand', 'Shipping')),
+        P(L('Inbetriebnahme abgeschlossen', 'Commissioning complete'), true, L('Protokoll liegt vor', 'Protocol on file'), L('Service', 'Service')),
+        P(L('Abnahmeprotokoll unterschrieben', 'Acceptance protocol signed'), false, L('Kunde hat den Termin zweimal verschoben', 'Customer postponed the date twice'), L('T. Weber, Projektleitung', 'T. Weber, project management'), 'customer', L('einen verbindlichen Termin für die Endabnahme', 'a binding date for the final acceptance')),
+        P(L('Schulungsnachweis', 'Training record'), false, L('Teilnehmerliste nicht unterschrieben', 'Attendance list not signed'), L('M. Brandt, Service', 'M. Brandt, service'), 'customer', L('die Unterschriften auf der Teilnehmerliste der Schulung', 'the signatures on the training attendance list'))
       ]
     },
     {
-      id: 'ft3', name: 'Fördertechnik FT-3', customer: 'Logistik Rheinaue GmbH', amount: 60000, days: 12,
-      ref: 'Ziffer 3', source: 'Auftragsbestätigung, Seite 1',
-      clause: ['„Restzahlung 10 % nach ', ['Inbetriebnahme', 1], ' und ', ['Übergabe der Dokumentation', 2], '. ', ['Die Lieferung erfolgt frei Haus', 0], '.“'],
+      id: 'ft3', name: L('Fördertechnik FT-3', 'Conveyor system FT-3'), customer: 'Logistik Rheinaue GmbH', amount: 60000, days: 12,
+      ref: L('Ziffer 3', 'Clause 3'), source: L('Auftragsbestätigung · Seite 1', 'Order confirmation · page 1'),
+      clause: {
+        de: ['Restzahlung 10 % nach ', ['Inbetriebnahme', 1], ' und ', ['Übergabe der Dokumentation', 2], '. ', ['Die Lieferung erfolgt frei Haus', 0], '.'],
+        en: ['Remaining 10% after ', ['commissioning', 1], ' and ', ['handover of the documentation', 2], '. ', ['Delivery is carriage paid', 0], '.']
+      },
       proofs: [
-        { label: 'Lieferung quittiert', ok: true, detail: 'Lieferschein unterschrieben', owner: 'Versand' },
-        { label: 'Inbetriebnahmeprotokoll', ok: true, detail: 'vom Kunden gegengezeichnet', owner: 'Service' },
-        { label: 'Dokumentation übergeben', ok: false, detail: 'Schaltpläne liegen nicht im Format des Kunden vor', owner: 'K. Hofmann, Konstruktion', side: 'intern', task: 'die Schaltpläne im Format des Kunden' }
+        P(L('Lieferung quittiert', 'Delivery confirmed'), true, L('Lieferschein unterschrieben', 'Delivery note signed'), L('Versand', 'Shipping')),
+        P(L('Inbetriebnahmeprotokoll', 'Commissioning protocol'), true, L('vom Kunden gegengezeichnet', 'countersigned by the customer'), L('Service', 'Service')),
+        P(L('Dokumentation übergeben', 'Documentation handed over'), false, L('Schaltpläne nicht im Format des Kunden', 'Wiring diagrams not in the customer’s format'), L('K. Hofmann, Konstruktion', 'K. Hofmann, engineering'), 'internal')
       ]
     }
   ];
 
-  var state = { view: 'list', pid: 'bml4', done: {} };
+  /* ---------- state ---------- */
+  var state = { view: 'project', pid: 'bml4', st: {}, playing: false, enter: true, unlocked: {}, firma: '', clauseText: null };
+  var timers = [];
+  function later(fn, ms) { timers.push(window.setTimeout(fn, CM.reducedMotion ? Math.min(ms, 60) : ms)); }
   function project() { return PROJECTS.filter(function (p) { return p.id === state.pid; })[0]; }
-  function isOk(p, i) { return p.proofs[i].ok || !!state.done[p.id + ':' + i]; }
-  function missing(p) { return p.proofs.filter(function (_, i) { return !isOk(p, i); }).length; }
+  function status(p, i) { return p.proofs[i].ok ? 'ok' : (state.st[p.id + ':' + i] || 'miss'); }
+  function isIn(p, i) { var s = status(p, i); return s === 'ok' || s === 'done'; }
+  function have(p) { return p.proofs.filter(function (_, i) { return isIn(p, i); }).length; }
+  function missing(p) { return p.proofs.length - have(p); }
 
-  /* ---------- views ---------- */
-  var VIEWS = ['list', 'detail', 'next', 'try'];
-  function show(view) {
-    state.view = view;
-    VIEWS.forEach(function (v) {
-      $('view-' + v).hidden = v !== view;
-      $('tab-' + v).setAttribute('aria-selected', v === view ? 'true' : 'false');
-    });
+  /* ---------- toast and modal ---------- */
+  var toastTimer = null;
+  function toast(text) {
+    var el = $('toast');
+    el.textContent = text;
+    el.classList.add('is-on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('is-on'); }, 2600);
+  }
+  function closeModal() { CM.clear($('modal-root')); document.removeEventListener('keydown', escClose); }
+  function escClose(event) { if (event.key === 'Escape') closeModal(); }
+  function openModal(title, body, actions) {
+    closeModal();
+    var box = h('div', { class: 'modal-box', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+      h('div', { class: 'modal-head' }, h('h3', { text: title }), h('button', { class: 'modal-x', type: 'button', 'aria-label': t('Schließen', 'Close'), text: '×', onclick: closeModal })),
+      h('div', { class: 'modal-body' }, body),
+      h('div', { class: 'modal-foot' }, actions));
+    $('modal-root').appendChild(h('div', { class: 'modal', onclick: function (event) { if (event.target === event.currentTarget) closeModal(); } }, box));
+    document.addEventListener('keydown', escClose);
+    var first = box.querySelector('.modal-foot .button');
+    if (first) first.focus();
+  }
+
+  /* ---------- actions on a missing proof ---------- */
+  function complete(p, i, quiet) {
+    var key = p.id + ':' + i;
+    state.st[key] = 'busy';
+    render();
+    later(function () {
+      state.st[key] = 'done';
+      if (missing(p) === 0) state.unlocked[p.id] = 'new';
+      render();
+      if (!quiet) toast(t('Liegt jetzt vor: ', 'Now in: ') + t(p.proofs[i].label));
+    }, 1300);
+  }
+  function requestFromCustomer(p, i) {
+    var proof = p.proofs[i];
+    var text = t(
+      'Guten Tag,\n\nfür die Schlussrechnung nach ' + t(p.ref) + ' unseres Vertrags fehlt uns noch ' + proof.ask.de + '.\n\nKönnen Sie uns das bis zum ' + dateInDays(5) + ' zusenden?\n\nMit freundlichen Grüßen',
+      'Hello,\n\nfor the final invoice under ' + t(p.ref) + ' of our contract we still need ' + proof.ask.en + '.\n\nCould you send it by ' + dateInDays(5) + '?\n\nKind regards');
+    var area = h('textarea', { class: 'mail', 'aria-label': t('E-Mail-Text', 'Email text') });
+    area.value = text;
+    openModal(t('Beim Kunden anfordern', 'Request from the customer'),
+      [h('dl', { class: 'mail-meta' },
+        h('dt', { text: t('An', 'To') }), h('dd', { text: p.customer }),
+        h('dt', { text: t('Betreff', 'Subject') }), h('dd', { text: t(p.name) + ': ' + t(proof.label) })),
+      area,
+      h('p', { class: 'hint', text: t('Demo: Es wird nichts verschickt.', 'Demo: nothing is actually sent.') })],
+      [h('button', { class: 'button button-primary button-small', type: 'button', text: t('Senden', 'Send'), onclick: function () { closeModal(); toast(t('Anfrage gesendet', 'Request sent')); complete(p, i); } }),
+        h('button', { class: 'button button-ghost button-small', type: 'button', text: t('Abbrechen', 'Cancel'), onclick: closeModal })]);
+  }
+  function assignTask(p, i) {
+    toast(t('Aufgabe zugewiesen: ', 'Task assigned: ') + t(p.proofs[i].owner).split(',')[0]);
+    complete(p, i);
+  }
+  function playAll() {
+    var p = project();
+    if (state.playing) return;
+    var open = [];
+    p.proofs.forEach(function (_, i) { if (status(p, i) === 'miss') open.push(i); });
+    if (!open.length) return;
+    state.playing = true;
+    open.forEach(function (i, n) { later(function () { complete(p, i, true); }, 500 + n * 1700); });
+    later(function () {
+      state.playing = false;
+      render();
+      var invoice = $('invoice');
+      if (invoice && invoice.scrollIntoView) invoice.scrollIntoView({ behavior: CM.reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }, 500 + open.length * 1700);
+  }
+  function reset() {
+    timers.forEach(window.clearTimeout); timers = [];
+    state.st = {}; state.unlocked = {}; state.playing = false; state.enter = true;
     render();
   }
-  function open(pid, view) { state.pid = pid; show(view || 'detail'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-  function statusPill(p) {
-    var m = missing(p);
-    return m === 0 ? h('span', { class: 'pill pill-ok', text: 'Fakturierbar' })
-      : h('span', { class: 'pill pill-miss', text: m === 1 ? '1 Nachweis fehlt' : m + ' Nachweise fehlen' });
+  /* ---------- cash strip ---------- */
+  var cashEl = null;
+  function buildCash() {
+    var root = $('cash');
+    CM.clear(root);
+    cashEl = {
+      blocked: h('strong', { class: 'num' }), ready: h('strong', { class: 'num' }), miss: h('strong', { class: 'num' }),
+      barReady: h('i', { class: 'cashbar-ready' })
+    };
+    root.appendChild(h('div', { class: 'cash-main' },
+      h('span', { text: t('Geliefert, aber blockiert', 'Delivered, but blocked') }), cashEl.blocked));
+    root.appendChild(h('div', { class: 'cash-mid' },
+      h('div', { class: 'cashbar', 'aria-hidden': 'true' }, cashEl.barReady),
+      h('div', { class: 'cash-legend' },
+        h('span', null, h('i', { class: 'key key-ready' }), t('Bereit zur Rechnung', 'Ready to invoice') + ' ', cashEl.ready),
+        h('span', null, h('i', { class: 'key key-miss' }), t('Fehlende Nachweise', 'Missing proofs') + ' ', cashEl.miss))));
+    root.appendChild(h('button', { class: 'linkbtn', type: 'button', text: t('Zurücksetzen', 'Reset'), onclick: reset }));
+  }
+  function syncCash() {
+    var total = 0, ready = 0, miss = 0;
+    PROJECTS.forEach(function (p) { total += p.amount; if (missing(p) === 0) ready += p.amount; miss += missing(p); });
+    CM.tween(cashEl.blocked, total - ready, CM.eur, 700);
+    CM.tween(cashEl.ready, ready, CM.eur, 700);
+    CM.tween(cashEl.miss, miss, function (v) { return String(Math.round(v)); }, 400);
+    cashEl.barReady.style.width = (ready / total * 100) + '%';
   }
 
-  function renderList() {
-    var root = $('view-list');
-    clear(root);
-    var open_ = PROJECTS.filter(function (p) { return missing(p) > 0; });
-    var blocked = open_.reduce(function (sum, p) { return sum + p.amount; }, 0);
-    var ready = PROJECTS.reduce(function (sum, p) { return sum + (missing(p) === 0 ? p.amount : 0); }, 0);
-    var miss = PROJECTS.reduce(function (sum, p) { return sum + missing(p); }, 0);
-    var oldest = open_.reduce(function (max, p) { return Math.max(max, p.days); }, 0);
-    root.appendChild(h('div', { class: 'tiles' },
-      h('div', { class: 'tile tile-main' }, h('span', { text: 'Geliefert, aber noch nicht fällig' }), h('strong', { class: 'num', text: eur(blocked) })),
-      h('div', { class: 'tile' }, h('span', { text: 'Jetzt fakturierbar' }), h('strong', { class: 'num', text: eur(ready) })),
-      h('div', { class: 'tile' }, h('span', { text: 'Fehlende Nachweise' }), h('strong', { class: 'num', text: String(miss) })),
-      h('div', { class: 'tile' }, h('span', { text: 'Ältester offener Fall' }), h('strong', { class: 'num', text: oldest ? oldest + ' Tage' : 'keiner' }))
-    ));
-    var body = h('tbody');
+  /* ---------- sidebar ---------- */
+  function renderSide() {
+    var root = $('side');
+    CM.clear(root);
+    root.appendChild(h('p', { class: 'side-title', text: t('Offene Schlussraten', 'Open final payments') }));
     PROJECTS.forEach(function (p) {
-      var total = p.proofs.length, have = total - missing(p);
-      var row = h('tr', { tabindex: '0', role: 'button', 'aria-label': p.name + ' öffnen', onclick: function () { open(p.id); }, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p.id); } } },
-        h('td', null, h('strong', { text: p.name }), h('small', { text: p.customer })),
-        h('td', { class: 'right num' }, h('strong', { text: eur(p.amount) }), h('small', { text: 'netto' })),
-        h('td', { class: 'num', text: 'seit ' + p.days + ' Tagen' }),
-        h('td', { class: 'num', text: have + ' von ' + total }),
-        h('td', null, statusPill(p)),
-        h('td', { class: 'go', text: 'Ansehen →' })
-      );
-      body.appendChild(row);
+      var total = p.proofs.length, got = have(p), done = got === total;
+      var ring = h('span', { class: 'ring' + (done ? ' is-done' : ''), 'aria-hidden': 'true' }, h('b', { text: got + '/' + total }));
+      ring.style.setProperty('--p', String(Math.round(got / total * 100)));
+      root.appendChild(h('button', {
+        class: 'proj', type: 'button', 'aria-pressed': String(state.view === 'project' && p.id === state.pid),
+        onclick: function () { if (state.pid !== p.id || state.view !== 'project') state.enter = true; state.pid = p.id; state.view = 'project'; render(); }
+      }, ring,
+        h('span', { class: 'proj-text' }, h('strong', { text: t(p.name) }), h('small', { text: p.customer })),
+        h('span', { class: 'proj-num' }, h('strong', { class: 'num', text: CM.eur(p.amount) }), h('small', { text: t(p.days + ' Tage', p.days + ' days') }))));
     });
-    root.appendChild(h('div', { class: 'table-wrap' }, h('table', { class: 'list' },
-      h('thead', null, h('tr', null,
-        h('th', { text: 'Projekt' }), h('th', { class: 'right', text: 'Schlussrate' }), h('th', { text: 'Geliefert' }),
-        h('th', { text: 'Nachweise' }), h('th', { text: 'Status' }), h('th', null, h('span', { class: 'sr-only', text: 'Aktion' })))),
-      body)));
-    root.appendChild(h('p', { class: 'hint', text: 'Klicken Sie auf ein Projekt. Sie sehen dann die Vertragsklausel und daneben jeden Nachweis, den sie verlangt.' }));
+    root.appendChild(h('button', {
+      class: 'proj proj-clause', type: 'button', 'aria-pressed': String(state.view === 'clause'),
+      onclick: function () { state.view = 'clause'; state.enter = true; render(); }
+    }, h('span', { class: 'ring ring-star', 'aria-hidden': 'true' }, h('b', { text: '§' })),
+      h('span', { class: 'proj-text' }, h('strong', { text: t('Eigene Klausel testen', 'Test your own terms') }), h('small', { text: t('Deutsch oder Englisch', 'German or English') }))));
   }
 
-  function projectChips() {
-    var nav = h('div', { class: 'detail-nav', role: 'group', 'aria-label': 'Projekt wählen' });
-    PROJECTS.forEach(function (p) {
-      nav.appendChild(h('button', { class: 'chip', type: 'button', 'aria-pressed': p.id === state.pid ? 'true' : 'false', text: p.name, onclick: function () { state.pid = p.id; render(); } }));
-    });
-    return nav;
+  /* ---------- project view ---------- */
+  function icon(kind) {
+    return h('span', { class: 'state state-' + kind, 'aria-hidden': 'true' });
   }
-
-  function renderDetail() {
-    var root = $('view-detail');
-    clear(root);
-    var p = project();
-    var m = missing(p), total = p.proofs.length;
-    root.appendChild(projectChips());
-
-    var clause = h('p', { class: 'clause' });
+  function renderProject(root) {
+    var p = project(), total = p.proofs.length, got = have(p), m = total - got, free = m === 0;
     var marks = {};
-    p.clause.forEach(function (part) {
+    var clause = h('p', { class: 'paper-clause' });
+    p.clause[CM.lang].forEach(function (part) {
       if (typeof part === 'string') { clause.appendChild(document.createTextNode(part)); return; }
-      var mark = h('mark', { class: isOk(p, part[1]) ? 'is-ok' : 'is-miss', text: part[0] });
-      marks[part[1]] = mark;
+      var i = part[1];
+      var mark = h('mark', { class: 'on ' + (isIn(p, i) ? 'is-ok' : 'is-miss'), text: part[0] });
+      marks[i] = mark;
       clause.appendChild(mark);
     });
 
-    var checks = h('div', { class: 'checks' });
+    var rows = h('div', { class: 'proofs' });
     p.proofs.forEach(function (proof, i) {
-      var ok = isOk(p, i), simulated = !proof.ok && ok;
-      var hot = function (on) { if (marks[i]) marks[i].classList.toggle('is-hot', on); };
-      var row = h('div', { class: 'check' + (ok ? '' : ' is-miss'), onmouseenter: function () { hot(true); }, onmouseleave: function () { hot(false); } },
-        h('span', { class: 'dot', 'aria-hidden': 'true' }),
-        h('div', null,
-          h('strong', { text: proof.label }),
-          h('small', { text: (ok ? (simulated ? 'liegt jetzt vor (in der Demo nachgetragen)' : proof.detail) : 'fehlt: ' + proof.detail) + ' · ' + (ok ? proof.owner : 'zuständig: ' + proof.owner) }),
-          ok ? null : h('div', { class: 'check-action' }, h('button', { class: 'linkbtn', type: 'button', text: 'In der Demo als erledigt markieren', onclick: function () { state.done[p.id + ':' + i] = true; render(); } }))
-        ));
-      checks.appendChild(row);
+      var s = status(p, i);
+      var action = null;
+      if (s === 'miss') {
+        action = proof.side === 'customer'
+          ? h('button', { class: 'button button-mini', type: 'button', disabled: state.playing, text: t('Beim Kunden anfordern', 'Request from customer'), onclick: function () { requestFromCustomer(p, i); } })
+          : h('button', { class: 'button button-mini', type: 'button', disabled: state.playing, text: t('Aufgabe zuweisen', 'Assign task'), onclick: function () { assignTask(p, i); } });
+      }
+      var detail = s === 'ok' ? t(proof.detail)
+        : s === 'done' ? t('liegt jetzt vor', 'now in')
+          : s === 'busy' ? (proof.side === 'customer' ? t('angefragt …', 'requested …') : t('in Arbeit …', 'in progress …'))
+            : t(proof.detail);
+      var row = h('div', { class: 'proof is-' + s },
+        icon(s),
+        h('div', { class: 'proof-text' }, h('strong', { text: t(proof.label) }), h('small', { text: detail + ' · ' + t(proof.owner) })),
+        action);
+      row.addEventListener('mouseenter', function () { if (marks[i]) marks[i].classList.add('is-hot'); });
+      row.addEventListener('mouseleave', function () { if (marks[i]) marks[i].classList.remove('is-hot'); });
+      rows.appendChild(row);
     });
 
-    var screen = h('div', { class: 'screen' },
-      h('div', { class: 'screen-head' }, h('strong', { text: p.name + ' · ' + p.customer }), m === 0 ? h('span', { class: 'pill pill-ok', text: 'Schlussrate fakturierbar' }) : h('span', { class: 'pill pill-miss', text: 'Schlussrate blockiert' })),
-      h('div', { class: 'screen-body' },
-        h('div', { class: 'kpis' },
-          h('div', { class: 'kpi' }, h('span', { text: 'Offene Schlussrate' }), h('strong', { class: 'num', text: eur(p.amount) })),
-          h('div', { class: 'kpi' }, h('span', { text: 'Geliefert seit' }), h('strong', { class: 'num', text: p.days + ' Tagen' })),
-          h('div', { class: 'kpi' }, h('span', { text: 'Nachweise' }), h('strong', { class: 'num', text: (total - m) + ' von ' + total + ' vorhanden' }))),
-        h('div', { class: 'split' },
-          h('div', { class: 'panel' }, h('h4', { text: 'Vertrag ' + p.ref }), clause, h('p', { class: 'clause-source', text: 'Quelle: ' + p.source })),
-          h('div', { class: 'panel' }, h('h4', { text: 'Was der Vertrag verlangt' }), checks)),
-        p.note && m > 0 ? h('p', { class: 'notice', text: p.note }) : null,
-        m === 0 ? h('div', { class: 'done-banner' }, h('span', { text: 'Alle Nachweise liegen vor. Die Schlussrechnung über ' + eur(p.amount) + ' netto kann gestellt werden.' })) : null
-      ));
-    root.appendChild(screen);
-    root.appendChild(h('div', { class: 'detail-foot' },
-      h('p', { class: 'hint', text: 'Fahren Sie über einen Nachweis: Die Stelle im Vertrag, aus der er stammt, wird markiert.' }),
-      h('button', { class: 'button button-primary button-small', type: 'button', text: 'Weiter: nächster Schritt →', onclick: function () { show('next'); window.scrollTo({ top: 0, behavior: 'smooth' }); } })));
+    var pipe = h('ol', { class: 'pipe' },
+      h('li', { class: 'is-done' }, h('i'), h('span', { text: t('Vertrag gelesen', 'Contract read') })),
+      h('li', { class: free ? 'is-done' : 'is-active' }, h('i'), h('span', { text: t('Nachweise ', 'Proofs ') + got + '/' + total })),
+      h('li', { class: free ? 'is-done' : '' }, h('i'), h('span', { text: t('Schlussrechnung', 'Final invoice') })));
+
+    var net = p.amount * 10, vat = net * 0.19, gross = net + vat;
+    var invoice = free
+      ? h('div', { class: 'invoice is-open' + (state.unlocked[p.id] === 'new' ? ' is-new' : ''), id: 'invoice' },
+        h('div', { class: 'invoice-head' },
+          h('div', null, h('h3', { text: t('Schlussrechnung', 'Final invoice') }), h('small', { text: t('Vorschau · keine echte Rechnung', 'Preview · not a real invoice') })),
+          h('span', { class: 'pill pill-ok', text: t('Bereit', 'Ready') })),
+        h('div', { class: 'invoice-grid' },
+          h('table', { class: 'inv-table' }, h('tbody', null,
+            h('tr', null, h('td', { text: t('Auftragswert netto', 'Contract value, net') }), h('td', { text: CM.eur(net) })),
+            h('tr', null, h('td', { text: t('Umsatzsteuer 19 %', 'VAT 19%') }), h('td', { text: CM.eur(vat) })),
+            h('tr', null, h('td', { text: t('Anzahlung 30 %, erhalten', 'Down payment 30%, received') }), h('td', { text: '− ' + CM.eur(gross * 0.3) })),
+            h('tr', null, h('td', { text: t('Rate 60 %, erhalten', 'Instalment 60%, received') }), h('td', { text: '− ' + CM.eur(gross * 0.6) })),
+            h('tr', { class: 'total' }, h('td', { text: t('Zahlbetrag', 'Amount due') }), h('td', { text: CM.eur(gross * 0.1) })))),
+          h('ul', { class: 'inv-facts' },
+            h('li', null, h('span', { text: 'Format' }), 'XRechnung / ZUGFeRD'),
+            h('li', null, h('span', { text: t('Anzahlungen', 'Advances') }), t('einzeln abgesetzt', 'deducted line by line')),
+            h('li', null, h('span', { text: t('Anhang', 'Attachment') }), t('Abnahmeprotokoll, eingebettet', 'Acceptance protocol, embedded')),
+            h('li', null, h('span', { text: t('Pflicht', 'Mandatory') }), t('ab 1.1.2027, über 800.000 € Umsatz', 'from 1 Jan 2027, above €800,000 turnover')))))
+      : h('div', { class: 'invoice is-locked', id: 'invoice' },
+        h('span', { class: 'lock', 'aria-hidden': 'true' }),
+        h('div', null, h('h3', { text: t('Schlussrechnung', 'Final invoice') }),
+          h('small', { text: m === 1 ? t('Gesperrt: 1 Nachweis fehlt', 'Locked: 1 proof missing') : t('Gesperrt: ' + m + ' Nachweise fehlen', 'Locked: ' + m + ' proofs missing') })));
+    if (state.unlocked[p.id] === 'new') state.unlocked[p.id] = 'seen';
+
+    root.appendChild(h('div', { class: 'work-head' },
+      h('div', null, h('h1', { text: t(p.name) }), h('p', { text: p.customer + ' · ' + t('geliefert vor ' + p.days + ' Tagen', 'delivered ' + p.days + ' days ago') })),
+      h('div', { class: 'work-amount' + (free ? ' is-free' : '') },
+        h('span', { text: free ? t('Schlussrate frei', 'Final payment released') : t('Schlussrate blockiert', 'Final payment blocked') }),
+        h('strong', { class: 'num', text: CM.eur(p.amount) }))));
+    root.appendChild(pipe);
+    root.appendChild(h('div', { class: 'work-grid' },
+      h('div', { class: 'paper' },
+        h('div', { class: 'paper-head', text: t(p.source) + ' · ' + t(p.ref) }),
+        h('div', { class: 'paper-lines' }, h('i'), h('i'), h('i', { class: 'short' })),
+        clause,
+        h('div', { class: 'paper-lines' }, h('i'), h('i', { class: 'short' })),
+        p.note && !free ? h('p', { class: 'notice', text: t(p.note) }) : null),
+      h('div', { class: 'proofs-card' },
+        h('div', { class: 'proofs-head' },
+          h('h2', { text: t('Was der Vertrag verlangt', 'What the contract requires') }),
+          h('div', { class: 'meter' }, (function () { var bar = h('i'); bar.style.width = Math.round(got / total * 100) + '%'; return bar; })())),
+        rows)));
+    root.appendChild(invoice);
+    root.appendChild(h('div', { class: 'work-actions' },
+      free ? null : h('button', { class: 'button button-primary button-small', type: 'button', disabled: state.playing, onclick: playAll },
+        h('span', { class: 'play', 'aria-hidden': 'true' }), t('Ablauf abspielen', 'Play it through')),
+      h('button', { class: 'button button-ghost button-small', type: 'button', text: t('Übersicht auf einer Seite', 'One-page summary'), onclick: function () { openSheet(p); } })));
   }
 
-  function mailText(p) {
-    var asks = [], tasks = [];
-    p.proofs.forEach(function (proof, i) {
-      if (isOk(p, i)) return;
-      if (proof.side === 'kunde') asks.push(proof.ask); else tasks.push(proof.task);
-    });
-    var lines = ['Betreff: ' + p.name + ': Abschluss der Endabnahme', '', 'Guten Tag,', ''];
-    if (!asks.length && !tasks.length) {
-      lines.push('für die Anlage ' + p.name + ' liegen alle im Vertrag (' + p.ref + ') genannten Nachweise vor.', '',
-        'Sie erhalten in den nächsten Tagen unsere Schlussrechnung über ' + eur(p.amount) + ' netto. Das unterzeichnete Abnahmeprotokoll ist der Rechnung beigefügt.');
-    } else {
-      lines.push('die Anlage ' + p.name + ' wurde vor ' + p.days + ' Tagen an Sie geliefert. Für den Abschluss nach ' + p.ref + ' unseres Vertrags sind noch folgende Punkte offen.', '');
-      if (asks.length) {
-        lines.push('Dafür brauchen wir Ihre Unterstützung:');
-        asks.forEach(function (a, i) { lines.push('  ' + (i + 1) + '. ' + a.charAt(0).toUpperCase() + a.slice(1)); });
-        lines.push('');
-      }
-      if (tasks.length) {
-        lines.push('Von unserer Seite liefern wir bis zum ' + dateInDays(10) + ':');
-        tasks.forEach(function (t, i) { lines.push('  ' + (i + 1) + '. ' + t.charAt(0).toUpperCase() + t.slice(1)); });
-        lines.push('');
-      }
-      lines.push(asks.length ? 'Können Sie uns bis zum ' + dateInDays(5) + ' einen Termin dafür nennen?' : 'Bitte geben Sie uns kurz Bescheid, falls aus Ihrer Sicht weitere Punkte offen sind.',
-        'Sobald alles vorliegt, stellen wir die Schlussrechnung über ' + eur(p.amount) + ' netto.');
-    }
-    lines.push('', 'Mit freundlichen Grüßen');
-    return lines.join('\n');
-  }
-
+  /* ---------- one-page summary ---------- */
   function sheet(p) {
     var m = missing(p);
     var rows = h('tbody');
     p.proofs.forEach(function (proof, i) {
-      var ok = isOk(p, i);
+      var ok = isIn(p, i);
       rows.appendChild(h('tr', null,
-        h('td', { text: proof.label }),
-        h('td', { class: ok ? 'st-ok' : 'st-miss', text: ok ? 'liegt vor' : 'fehlt' }),
-        h('td', { text: ok ? (proof.ok ? proof.detail : 'nachgetragen') : proof.detail }),
-        h('td', { text: proof.owner })));
+        h('td', { text: t(proof.label) }),
+        h('td', { class: ok ? 'st-ok' : 'st-miss', text: ok ? t('liegt vor', 'in') : t('fehlt', 'missing') }),
+        h('td', { text: ok && !proof.ok ? t('nachgetragen', 'added') : t(proof.detail) }),
+        h('td', { text: t(proof.owner) })));
     });
-    var clauseText = p.clause.map(function (part) { return typeof part === 'string' ? part : part[0]; }).join('');
+    var clauseText = p.clause[CM.lang].map(function (part) { return typeof part === 'string' ? part : part[0]; }).join('');
     return h('div', { class: 'sheet' },
-      h('h4', { text: 'Nachweisübersicht: ' + p.name }),
+      h('h4', { text: t('Nachweisübersicht: ', 'Proof summary: ') + t(p.name) }),
       h('div', { class: 'sheet-meta' },
-        h('div', null, h('span', { text: 'Kunde' }), h('b', { text: p.customer })),
-        h('div', null, h('span', { text: 'Offene Schlussrate' }), h('b', { text: eur(p.amount) + ' netto' })),
-        h('div', null, h('span', { text: 'Stand' }), h('b', { text: dateInDays(0) + ' · ' + (m === 0 ? 'vollständig' : m + ' offen') }))),
-      h('p', null, h('b', { text: 'Vertrag ' + p.ref + ': ' }), clauseText),
+        h('div', null, h('span', { text: t('Kunde', 'Customer') }), h('b', { text: p.customer })),
+        h('div', null, h('span', { text: t('Offene Schlussrate', 'Open final payment') }), h('b', { text: CM.eur(p.amount) + ' ' + t('netto', 'net') })),
+        h('div', null, h('span', { text: t('Stand', 'As of') }), h('b', { text: dateInDays(0) + ' · ' + (m === 0 ? t('vollständig', 'complete') : m + ' ' + t('offen', 'open')) }))),
+      h('p', null, h('b', { text: t(p.ref) + ': ' }), '„' + clauseText + '“'),
       h('table', null,
-        h('thead', null, h('tr', null, h('th', { text: 'Nachweis' }), h('th', { text: 'Status' }), h('th', { text: 'Details' }), h('th', { text: 'Zuständig' }))),
+        h('thead', null, h('tr', null, h('th', { text: t('Nachweis', 'Proof') }), h('th', { text: 'Status' }), h('th', { text: 'Details' }), h('th', { text: t('Zuständig', 'Owner') }))),
         rows),
-      h('p', { class: 'sheet-foot', text: 'Beispieldaten. Die Übersicht zeigt, welche Nachweise der Vertrag nennt und ob sie vorliegen. Sie bewertet keine Rechtsansprüche.' }));
+      h('p', { class: 'sheet-foot', text: t('Beispieldaten. Zeigt, welche Nachweise der Vertrag nennt und ob sie vorliegen. Keine rechtliche Bewertung.', 'Sample data. Shows which proofs the contract names and whether they are in. Not a legal assessment.') }));
   }
-
-  function renderNext() {
-    var root = $('view-next');
-    clear(root);
-    var p = project();
-    var m = missing(p);
-    root.appendChild(projectChips());
-
-    var mail = h('textarea', { class: 'mail', readonly: true, 'aria-label': 'Entwurf der E-Mail' });
-    mail.value = mailText(p);
-    var copied = h('span', { class: 'copied', 'aria-live': 'polite' });
-    var copy = function () {
-      var done = function () { copied.textContent = 'Kopiert'; setTimeout(function () { copied.textContent = ''; }, 2200); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail.value).then(done, function () { mail.select(); });
-      else { mail.select(); try { document.execCommand('copy'); done(); } catch (e) { /* selection stays for manual copy */ } }
-    };
+  function openSheet(p) {
     var print = function () {
-      var pr = $('print-root');
-      clear(pr);
-      pr.appendChild(sheet(p));
+      var target = $('print-root');
+      CM.clear(target);
+      target.appendChild(sheet(p));
       document.body.classList.add('printing-sheet');
-      window.print();
-      setTimeout(function () { document.body.classList.remove('printing-sheet'); }, 300);
+      try { window.print(); } catch (e) { /* printing can be unavailable */ }
+      window.setTimeout(function () { document.body.classList.remove('printing-sheet'); }, 300);
     };
-
-    var net = p.amount * 10, vat = net * 0.19, gross = net + vat;
-    var invoice = h('div', { class: 'next-card invoice' },
-      h('h3', null, 'Schlussrechnung als E-Rechnung ', h('span', { class: 'pill pill-neutral pill-plain', text: 'Vorschau' })),
-      h('p', { text: 'Ab dem 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 € Vorjahresumsatz Rechnungen an inländische Geschäftskunden als E-Rechnung stellen. In der Schlussrechnung müssen alle Anzahlungen korrekt abgesetzt sein.' }),
-      m > 0
-        ? h('div', { class: 'locked', text: 'Noch gesperrt: ' + (m === 1 ? 'Ein Nachweis fehlt.' : m + ' Nachweise fehlen.') + ' Sobald alle Nachweise vorliegen, steht die Schlussrechnung hier bereit.' })
-        : h('div', { class: 'invoice-grid' },
-          h('table', { class: 'inv-table' }, h('tbody', null,
-            h('tr', null, h('td', { text: 'Auftragswert netto' }), h('td', { text: eur(net) })),
-            h('tr', null, h('td', { text: 'Umsatzsteuer 19 %' }), h('td', { text: eur(vat) })),
-            h('tr', null, h('td', { text: 'Gesamtbetrag brutto' }), h('td', { text: eur(gross) })),
-            h('tr', null, h('td', { text: 'abzüglich Anzahlung 30 %, erhalten' }), h('td', { text: '− ' + eur(gross * 0.3) })),
-            h('tr', null, h('td', { text: 'abzüglich Rate 60 %, erhalten' }), h('td', { text: '− ' + eur(gross * 0.6) })),
-            h('tr', { class: 'total' }, h('td', { text: 'Zahlbetrag' }), h('td', { text: eur(gross * 0.1) })))),
-          h('ul', { class: 'inv-facts' },
-            h('li', null, h('span', { text: 'Format' }), 'XRechnung oder ZUGFeRD (EN 16931)'),
-            h('li', null, h('span', { text: 'Anzahlungen' }), 'einzeln aufgeführt und abgesetzt'),
-            h('li', null, h('span', { text: 'Anhang' }), 'Abnahmeprotokoll, in die Rechnung eingebettet'),
-            h('li', null, h('span', { text: 'Hinweis' }), 'Vorschau mit Beispieldaten, keine echte Rechnung'))));
-
-    root.appendChild(h('div', { class: 'next-grid' },
-      h('div', { class: 'next-card' },
-        h('h3', { text: 'Nachweisübersicht, eine Seite' }),
-        h('p', { text: 'Für die Geschäftsführung, die Projektleitung oder den Kunden.' }),
-        sheet(p),
-        h('div', { class: 'card-actions' }, h('button', { class: 'button button-ghost button-small', type: 'button', text: 'Drucken oder als PDF speichern', onclick: print }))),
-      h('div', { class: 'next-card' },
-        h('h3', { text: m === 0 ? 'E-Mail zur Schlussrechnung' : 'E-Mail an den Kunden' }),
-        h('p', { text: 'Ein Entwurf aus den offenen Punkten. Sie passen ihn an und senden ihn selbst.' }),
-        mail,
-        h('div', { class: 'card-actions' }, h('button', { class: 'button button-ghost button-small', type: 'button', text: 'Text kopieren', onclick: copy }), copied)),
-      invoice));
-    if (m > 0) {
-      root.appendChild(h('div', { class: 'detail-foot' },
-        h('p', { class: 'hint', text: 'Tipp: Markieren Sie unter „Nachweise“ die fehlenden Punkte als erledigt. Dann wird die Schlussrechnung freigegeben.' }),
-        h('button', { class: 'button button-ghost button-small', type: 'button', text: '← Zurück zu den Nachweisen', onclick: function () { show('detail'); } })));
-    }
+    openModal(t('Übersicht auf einer Seite', 'One-page summary'), sheet(p),
+      [h('button', { class: 'button button-primary button-small', type: 'button', text: t('Drucken oder als PDF speichern', 'Print or save as PDF'), onclick: print }),
+        h('button', { class: 'button button-ghost button-small', type: 'button', text: t('Schließen', 'Close'), onclick: closeModal })]);
   }
 
-  /* ---------- clause reader (German and English payment terms) ---------- */
-  var TRIGGERS = [
-    { id: 'fat', label: 'Vorabnahme im Werk (FAT)', re: /vorabnahme|werksabnahme|\bfat\b|factory acceptance|in-works acceptance/i,
-      proofs: [{ l: 'Protokoll der Vorabnahme, unterzeichnet', re: /protokoll|protocol/i }, { l: 'Abweichungen aus der Vorabnahme geschlossen oder schriftlich akzeptiert', re: /abweichung|m[äa]ngel|deviation/i }] },
-    { id: 'warranty', label: 'Gewährleistung oder Einbehalt', re: /gew[äa]hrleistung|sicherheitseinbehalt|einbehalt|warranty|retention/i,
-      proofs: [{ l: 'Ablauf der Gewährleistungsfrist oder Gewährleistungsbürgschaft', re: /b[üu]rgschaft|guarantee|ablauf|expiry|monate|months/i }] },
-    { id: 'order', label: 'Auftrag oder Anzahlung', re: /anzahlung|auftragserteilung|auftragsbest[äa]tigung|auftragseingang|vertragsabschluss|vertragsschluss|vertragsunterzeichnung|bestellung|bei auftrag(?!geber|nehmer)|down ?payment|advance payment|in advance|upon order|with order|on order|receipt of order|order confirmation|signature|signing/i,
-      proofs: [{ l: 'Auftragsbestätigung oder unterzeichneter Vertrag', re: /auftragsbest|vertrag|order confirmation|contract/i }] },
-    { id: 'sat', label: 'Endabnahme beim Kunden', re: /endabnahme|schlussabnahme|abnahme|\bsat\b|site acceptance|final acceptance|acceptance/i,
-      proofs: [{ l: 'Abnahmeprotokoll, vom Kunden unterzeichnet', re: /protokoll|protocol|certificate/i }, { l: 'Restpunkte erledigt oder schriftlich akzeptiert', re: /restpunkt|m[äa]ngel|punch|defect/i }] },
-    { id: 'commission', label: 'Montage oder Inbetriebnahme', re: /inbetriebnahme|inbetriebsetzung|montage|installation|commissioning|start-up/i,
-      proofs: [{ l: 'Inbetriebnahmeprotokoll', re: /protokoll|protocol|report/i }] },
-    { id: 'ship', label: 'Versand, Lieferung oder Gefahrübergang', re: /versandbereit|lieferbereit|versand|auslieferung|anlieferung|lieferung|gefahr[üu]bergang|ready for dispatch|ready for shipment|shipment|dispatch|delivery|transfer of risk/i,
-      proofs: [{ l: 'Meldung der Versandbereitschaft oder quittierter Lieferschein', re: /versandbereit|lieferschein|ready for dispatch|ready for shipment|notification|cmr/i }] }
-  ];
-  var EXTRAS = [
-    { re: /b[üu]rgschaft|bankgarantie|guarantee|\bbond\b/i, l: function () { return 'Bankbürgschaft liegt vor'; } },
-    { re: /dokumentation|documentation|handb[üu]ch|manual|betriebsanleitung/i, l: function (s) { return /deutsch|german/i.test(s) ? 'Technische Dokumentation übergeben, auf Deutsch' : 'Technische Dokumentation übergeben'; } },
-    { re: /schulung|einweisung|unterweisung|training/i, l: function () { return 'Schulungsnachweis mit Unterschriften'; } },
-    { re: /\bce[- ]|konformit[äa]t|conformity/i, l: function () { return 'CE-Konformitätserklärung'; } },
-    { re: /leistungsnachweis|leistungstest|ausbringung|taktzeit|performance test/i, l: function () { return 'Leistungsnachweis laut Vertrag'; } },
-    { re: /lieferschein|\bcmr\b|frachtbrief|consignment note/i, l: function () { return 'Lieferschein oder Frachtbrief, quittiert'; } },
-    { re: /inbetriebnahme|commissioning/i, l: function () { return 'Inbetriebnahmeprotokoll'; } }
-  ];
-  var NOT_A_RATE = /skonto|verzugszins|zinsen|zinssatz|basiszinssatz|umsatzsteuer|mehrwertsteuer|\bust\b|\bmwst|\bvat\b|interest|arrears|discount|vertragsstrafe|p[öo]nale|penalty|per annum|per year|pro jahr|j[äa]hrlich|p\. ?a\./i;
-  var ABBR = /\b(z\. ?B|d\. ?h|u\. ?a|i\. ?d\. ?R|ggf|bzw|inkl|zzgl|Nr|Abs|Ziff|ca|max|min|evtl|gem|vgl|lit|No|approx|incl|e\.g|i\.e)\./gi;
-  var TOKEN = /(\d{1,3}(?:[.,]\d+)?)\s?(?:%|prozent|percent)|(1\/3|ein(?:em)? drittel|one third)|(restbetrag|restzahlung|restsumme|restkaufpreis|restliche[rn]? (?:betrag|kaufpreis|summe)|\brest\b|remaining (?:balance|amount)|remainder|\bbalance\b)/gi;
-
-  function pickTrigger(segment) {
-    var best = null, bestAt = Infinity;
-    TRIGGERS.forEach(function (t) {
-      var m = t.re.exec(segment);
-      if (m && m.index < bestAt) { best = t; bestAt = m.index; }
-    });
-    return best;
+  /* ---------- clause view ---------- */
+  function renderClause(root) {
+    var samples = CM.clause.samples;
+    var input = h('textarea', { id: 'clause-input', maxlength: '4000', spellcheck: 'false', 'aria-label': t('Zahlungsbedingungen', 'Payment terms') });
+    input.value = state.clauseText !== null ? state.clauseText : (CM.lang === 'en' ? samples.en : samples.de);
+    var output = h('div', { class: 'live-out', 'aria-live': 'polite' });
+    function run() { state.clauseText = input.value; CM.clause.render(output, CM.clause.parse(input.value)); }
+    var timer = null;
+    input.addEventListener('input', function () { window.clearTimeout(timer); timer = window.setTimeout(run, 140); });
+    function sample(key, label) { return h('button', { class: 'chip', type: 'button', text: label, onclick: function () { input.value = samples[key]; run(); } }); }
+    root.appendChild(h('div', { class: 'work-head' },
+      h('div', null,
+        h('h1', { text: state.firma ? t('Zahlungsbedingungen von ' + state.firma, 'Payment terms of ' + state.firma) : t('Ihre Zahlungsbedingungen', 'Your payment terms') }),
+        h('p', { text: t('Einfügen. Die Nachweisliste entsteht beim Tippen.', 'Paste them in. The proof list builds as you type.') }))));
+    root.appendChild(h('div', { class: 'live' },
+      h('div', { class: 'live-in' }, input,
+        h('div', { class: 'live-samples' }, h('span', { text: t('Beispiele:', 'Examples:') }), sample('de', '30 / 60 / 10'), sample('thirds', t('Drittel', 'Thirds')), sample('en', 'English')),
+        h('p', { class: 'privacy-line', text: t('Läuft nur in Ihrem Browser. Nichts wird übertragen.', 'Runs only in your browser. Nothing is sent.') })),
+      output));
+    run();
   }
-  function hasTrigger(text) { return TRIGGERS.some(function (t) { return t.re.test(text); }); }
-
-  function parseClause(text) {
-    var protectedText = text.replace(/\r/g, '\n').replace(ABBR, function (m) { return m.replace(/\./g, '∙'); });
-    var sentences = protectedText.replace(/([.;])\s+(?=[A-ZÄÖÜ0-9„"(§])/g, '$1\n').split(/\n+/)
-      .map(function (s) { return s.replace(/∙/g, '.').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
-    var rates = [], rules = [], lastRateOfPreviousSentence = null;
-
-    sentences.forEach(function (sentence) {
-      var tokens = [], m;
-      TOKEN.lastIndex = 0;
-      while ((m = TOKEN.exec(sentence))) tokens.push({ index: m.index, end: m.index + m[0].length, text: m[0], pct: m[1], third: !!m[2], rest: !!m[3] });
-
-      if (/portal/i.test(sentence)) rules.push('Rechnung über das Lieferantenportal des Kunden einreichen');
-      if (/bestellnummer|purchase order|po[- ]number|po no/i.test(sentence)) rules.push('Bestellnummer auf der Rechnung angeben');
-      var term = /(?:innerhalb|binnen|within)\s+(?:von\s+)?(\d{1,3})\s*(?:tage|days)/i.exec(sentence) || /(\d{1,3})\s*(?:tage|days)\s+(?:netto|net)/i.exec(sentence);
-      if (term) rules.push('Zahlungsziel: ' + term[1] + ' Tage');
-      if (!tokens.length) {
-        // A sentence without its own rate that follows a rate usually adds conditions to it.
-        var last = lastRateOfPreviousSentence;
-        if (last && !NOT_A_RATE.test(sentence)) {
-          if (last.trigger) last.trigger.proofs.forEach(function (p) { if (p.re.test(sentence)) last.proofs.forEach(function (x) { if (x.label === p.l) x.explicit = true; }); });
-          EXTRAS.forEach(function (x) {
-            if (!x.re.test(sentence)) return;
-            var label = x.l(sentence);
-            if (!last.proofs.some(function (p) { return p.label === label; })) last.proofs.push({ label: label, explicit: true });
-          });
-        }
-        return;
-      }
-      lastRateOfPreviousSentence = null;
-
-      var tail = sentence.slice(tokens[tokens.length - 1].end);
-      var before = sentence.slice(0, tokens[0].index);
-      var triggerFirst = !hasTrigger(tail) && hasTrigger(before);
-      tokens.forEach(function (tok, i) {
-        var segment = triggerFirst
-          ? sentence.slice(i === 0 ? 0 : tokens[i - 1].end, tok.end) + (i === tokens.length - 1 ? tail : '')
-          : sentence.slice(tok.index, i < tokens.length - 1 ? tokens[i + 1].index : sentence.length);
-        segment = segment.replace(/^[\s,;:]+|[\s,;:]+$/g, '').replace(/^(\d[\d.,]*\s?(?:%|prozent|percent))\)/i, '$1');
-        if (NOT_A_RATE.test(segment) || NOT_A_RATE.test(sentence.slice(Math.max(0, tok.index - 45), tok.index))) return;
-        var share = tok.pct ? parseFloat(tok.pct.replace(',', '.')) : (tok.third ? 100 / 3 : null);
-        if (share !== null && (share <= 0 || share > 100)) return;
-        var trigger = pickTrigger(segment);
-        var proofs = [], seen = {};
-        var add = function (label, explicit) { if (!seen[label]) { seen[label] = true; proofs.push({ label: label, explicit: explicit }); } };
-        if (trigger) trigger.proofs.forEach(function (p) { add(p.l, p.re.test(segment)); });
-        EXTRAS.forEach(function (x) { if (x.re.test(segment)) add(x.l(segment), true); });
-        if (!proofs.length) add('Nachweis für den Zahlungsauslöser, bitte festlegen', false);
-        var amount = /(?:€|EUR)\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR)/i.exec(segment);
-        rates.push({ share: share, rest: tok.rest, third: tok.third, trigger: trigger, quote: segment.replace(/^(?:fällig|zahlbar|due|payable)?[\s,;:]+/i, '').replace(/[\s,;]+(?:und|and|sowie|der|die|das|den|the)$/i, '').trim(), proofs: proofs, amount: amount ? amount[0] : '' });
-        lastRateOfPreviousSentence = rates[rates.length - 1];
-      });
-    });
-
-    var known = rates.reduce(function (sum, r) { return sum + (r.share || 0); }, 0);
-    rates.forEach(function (r) { if (r.rest && r.share === null && known < 100) r.share = 100 - known; });
-    var sum = rates.reduce(function (total, r) { return total + (r.share || 0); }, 0);
-    var finalIndex = -1;
-    rates.forEach(function (r, i) { if (r.trigger && r.trigger.id === 'sat') finalIndex = i; });
-    if (finalIndex < 0) {
-      for (var i = rates.length - 1; i >= 0; i--) { if (!rates[i].trigger || rates[i].trigger.id !== 'warranty') { finalIndex = i; break; } }
-    }
-    return { rates: rates, rules: rules.filter(function (r, i, all) { return all.indexOf(r) === i; }), sum: sum, finalIndex: finalIndex };
-  }
-
-  function shareText(r) {
-    if (r.third) return '1/3';
-    if (r.share === null) return 'Rest';
-    var value = Math.round(r.share * 10) / 10;
-    return (r.rest ? 'Rest, ' : '') + String(value).replace('.', ',') + ' %';
-  }
-
-  function renderResult(result) {
-    var root = $('try-result');
-    clear(root);
-    if (!result.rates.length) {
-      root.appendChild(h('div', { class: 'empty', text: 'Keine Zahlungsrate erkannt. Fügen Sie den Absatz mit den Zahlungsbedingungen ein, zum Beispiel: „30 % bei Auftragserteilung, 60 % bei Versandbereitschaft, 10 % nach Abnahme.“' }));
-      return;
-    }
-    var proofCount = result.rates.reduce(function (n, r) { return n + r.proofs.length; }, 0);
-    root.appendChild(h('h3', { text: result.rates.length + (result.rates.length === 1 ? ' Zahlung' : ' Zahlungen') + ' erkannt, ' + proofCount + ' Nachweise abgeleitet' }));
-    result.rates.forEach(function (r, i) {
-      var list = h('ul');
-      r.proofs.forEach(function (p) {
-        list.appendChild(h('li', null, h('span', { text: p.label }), h('span', { class: 'tag ' + (p.explicit ? 'tag-text' : 'tag-usual'), text: p.explicit ? 'im Text genannt' : 'üblich, bitte prüfen' })));
-      });
-      root.appendChild(h('div', { class: 'rate' + (i === result.finalIndex ? ' is-final' : '') },
-        h('div', { class: 'rate-head' },
-          h('span', { class: 'rate-share', text: shareText(r) }),
-          h('span', { class: 'rate-trigger', text: r.trigger ? r.trigger.label : 'Auslöser nicht erkannt' }),
-          i === result.finalIndex ? h('span', { class: 'pill pill-ok pill-plain', text: 'Schlussrate' }) : null,
-          r.amount ? h('span', { class: 'source', text: r.amount }) : null),
-        h('blockquote', { text: '„' + r.quote + '“' }),
-        list));
-    });
-    if (result.rules.length) {
-      var rules = h('ul');
-      result.rules.forEach(function (rule) { rules.appendChild(h('li', null, h('span', { text: rule }), h('span', { class: 'tag tag-text', text: 'im Text genannt' }))); });
-      root.appendChild(h('div', { class: 'rate' }, h('div', { class: 'rate-head' }, h('span', { class: 'rate-trigger', text: 'Anforderungen an jede Rechnung' })), rules));
-    }
-    var rounded = Math.round(result.sum);
-    if (rounded !== 100) root.appendChild(h('p', { class: 'notice', text: 'Die erkannten Raten ergeben zusammen ' + rounded + ' %. Bitte prüfen Sie, ob eine Rate fehlt oder doppelt erkannt wurde.' }));
-    root.appendChild(h('p', { class: 'hint', text: 'Automatisch aus dem Text abgeleitet. In einem Pilotprojekt gleichen wir diese Liste mit Ihren Projektunterlagen ab und zeigen, was davon vorliegt. Keine Rechtsberatung.' }));
-  }
-
-  var SAMPLE = '§ 5 Zahlungsbedingungen\nDer Gesamtpreis beträgt 1.950.000,00 € netto.\n30 % Anzahlung bei Auftragserteilung gegen Bankbürgschaft.\n60 % nach erfolgreicher Vorabnahme (FAT) im Werk des Auftragnehmers und Meldung der Versandbereitschaft.\n10 % nach Endabnahme beim Auftraggeber, unterzeichnetem Abnahmeprotokoll und Übergabe der vollständigen Dokumentation in deutscher Sprache.\nRechnungen sind innerhalb von 30 Tagen netto zahlbar und über das Lieferantenportal unter Angabe der Bestellnummer einzureichen.';
-  var SAMPLE_THIRDS = 'Mangels besonderer Vereinbarung ist die Zahlung ohne jeden Abzug zu leisten, und zwar: 1/3 Anzahlung nach Eingang der Auftragsbestätigung, 1/3 sobald dem Besteller mitgeteilt ist, dass die Hauptteile versandbereit sind, der Restbetrag innerhalb eines Monats nach Gefahrübergang.';
-
-  function runClause() { renderResult(parseClause($('clause-input').value.slice(0, 4000))); }
 
   /* ---------- personal link: #firma=Name&k=base64url(clause) ----------
      The data sits in the URL fragment, which browsers never send to the server. */
   function decodeClause(value) {
     try {
-      var b64 = value.replace(/-/g, '+').replace(/_/g, '/');
-      var bin = atob(b64);
+      var bin = window.atob(value.replace(/-/g, '+').replace(/_/g, '/'));
       var bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new TextDecoder('utf-8').decode(bytes).slice(0, 4000);
@@ -489,43 +392,45 @@
   function personalise() {
     var params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     var firma = (params.get('firma') || '').replace(/[<>]/g, '').trim().slice(0, 80);
+    if (!firma) return;
+    state.firma = firma;
     var clause = params.get('k') ? decodeClause(params.get('k')) : '';
-    if (!firma) return false;
-    $('personal').hidden = false;
-    $('personal-text').textContent = '';
-    $('personal-text').appendChild(h('span', null, h('b', { text: 'Vorbereitet für ein Gespräch mit ' + firma + '. ' }),
-      clause ? 'Die Zahlungsbedingungen unten stammen aus öffentlich zugänglichen Lieferbedingungen. ' : '',
-      'Alle Projektdaten in dieser Demo sind erfunden. ' + firma + ' ist kein Kunde von ClearMilestone.'));
-    document.title = 'Schlussraten-Check für ' + firma + ' | ClearMilestone';
+    if (clause) { state.clauseText = clause; state.view = 'clause'; }
     var robots = document.createElement('meta');
     robots.name = 'robots'; robots.content = 'noindex';
     document.head.appendChild(robots);
-    if (clause) {
-      $('try-title').textContent = 'Zahlungsbedingungen von ' + firma + ' als Nachweisliste';
-      $('clause-input').value = clause;
-      state.view = 'try';
-    }
-    return !!clause;
+  }
+  function renderPersonal() {
+    if (!state.firma) return;
+    $('personal').hidden = false;
+    var target = $('personal-text');
+    CM.clear(target);
+    target.appendChild(h('span', null,
+      h('b', { text: t('Vorbereitet für ', 'Prepared for ') + state.firma + '. ' }),
+      t('Zahlungsbedingungen aus öffentlichen Lieferbedingungen. Projektdaten erfunden. Kein Kunde von ClearMilestone.', 'Payment terms from published terms of delivery. Project data invented. Not a ClearMilestone customer.')));
+    document.title = t('Schlussraten-Check für ', 'Final payment check for ') + state.firma + ' | ClearMilestone';
   }
 
+  /* ---------- render ---------- */
   function render() {
-    if (state.view === 'list') renderList();
-    else if (state.view === 'detail') renderDetail();
-    else if (state.view === 'next') renderNext();
+    syncCash();
+    renderSide();
+    var root = $('work');
+    CM.clear(root);
+    root.className = 'work' + (state.enter ? ' is-enter' : '');
+    state.enter = false;
+    if (state.view === 'clause') renderClause(root); else renderProject(root);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    VIEWS.forEach(function (v) { $('tab-' + v).addEventListener('click', function () { show(v); }); });
-    $('reset').addEventListener('click', function () { state.done = {}; render(); });
-    $('clause-run').addEventListener('click', runClause);
-    $('clause-sample').addEventListener('click', function () { $('clause-input').value = SAMPLE; runClause(); });
-    $('clause-vdma').addEventListener('click', function () { $('clause-input').value = SAMPLE_THIRDS; runClause(); });
-    $('clause-input').value = SAMPLE;
-    var personal = personalise();
-    runClause();
-    show(personal ? 'try' : 'list');
+    personalise();
+    buildCash();
+    renderPersonal();
+    render();
+    document.addEventListener('cm:lang', function () {
+      var samples = CM.clause.samples;
+      if (state.clauseText === samples.de || state.clauseText === samples.en) state.clauseText = null;
+      closeModal(); buildCash(); renderPersonal(); state.enter = false; render();
+    });
   });
-
-  // Exposed for the automated check in scripts/check-site.mjs; not used by the page itself.
-  window.__cmParseClause = parseClause;
 })();

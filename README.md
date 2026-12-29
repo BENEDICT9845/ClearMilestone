@@ -38,14 +38,17 @@ The prototype assesses evidence completeness. It does not provide legal advice, 
 
 ## Public site (Netlify)
 
-`site/` is the public, static site served by Netlify (`netlify.toml` points at it, no build step). It is German and aimed at one buyer: the commercial manager or CFO of a special machine or plant builder whose final payment (Schlussrate) is stuck after delivery.
+`site/` is the public, static site served by Netlify (`netlify.toml` points at it, no build step). It is aimed at one buyer: the commercial manager or CFO of a special machine or plant builder whose final payment (Schlussrate) is stuck after delivery. Every page is available in German and English.
 
-- `site/index.html` — landing page (problem, liquidity calculator, how it works, entry offer, contact form). Styles in `site/assets/cm.css`, calculator in `site/assets/site.js`
-- `site/demo/index.html` + `site/assets/demo.js` — the "Schlussraten-Check" demo: no login, invented data, runs entirely in the browser. Three screens (open final payments, evidence per payment, next step with one-page summary, email draft and final e-invoice preview) plus "Eigene Klausel testen", a rule-based reader for German and English payment clauses
+- `site/index.html` + `site/assets/home.js` — landing page with little text and live previews: an animated case (contract read, proofs checked, payment released), a live reader for the visitor's own payment terms, a cash calculator, and the contact form (Netlify form name `design-partner`)
+- `site/demo/index.html` + `site/assets/demo.js` — the "Schlussraten-Check" demo app: no login, invented data, runs entirely in the browser. Five projects, contract clause next to its proofs, simulated requests and tasks, final e-invoice preview, one-page summary
+- `site/assets/clause.js` — rule-based reader for German and English payment clauses, shared by the landing page and the demo
+- `site/assets/core.js` — language switch and small helpers. Language comes from `?lang=de|en`, then the stored choice, then the browser language. Short strings carry their English text in `data-en`; long text uses `data-lang="de"` and `data-lang="en"` blocks
 - `site/demo/link/index.html` — internal, unlinked, `noindex` helper that builds a personal demo link (`/demo/#firma=…&k=…`). The company name and clause sit in the URL fragment, so they are never sent to the server
+- `site/details/index.html` — what a customer needs, who it fits, and questions
 - `site/vision/index.html` — market, technology and scalability page for incubators, funding programmes and investors
-- `site/impressum/` and `site/datenschutz/` — drafts with marked placeholders. Fill in and have them checked before going live
-- `site/thanks/index.html` — confirmation page after the contact form (Netlify form name `design-partner`)
+- `site/impressum/` and `site/datenschutz/` — legal notice and privacy notice. The privacy notice still has one marked passage to check before going live
+- `site/thanks/index.html` — confirmation page after the contact form
 - `site/simulation/index.html` — the older nine-chapter English simulation. Kept but no longer linked from the site (also the source of `app/simulation/simulation-markup.ts`)
 - `/workspace` on the public site redirects to the contact form (`site/_redirects`)
 

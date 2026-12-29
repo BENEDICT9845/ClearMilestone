@@ -4,28 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Persönlichen Demo-Link erstellen | ClearMilestone</title>
+  <title data-en="Create a personal demo link | ClearMilestone">Persönlichen Demo-Link erstellen | ClearMilestone</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/brand.css">
   <link rel="stylesheet" href="/assets/cm.css">
+  <script src="/assets/core.js"></script>
 </head>
 <body>
   <main class="narrow prose">
-    <p class="eyebrow">Intern · nicht verlinkt</p>
-    <h1>Persönlichen Demo-Link erstellen</h1>
-    <p>Der Link öffnet die Demo mit dem Namen des Unternehmens und seinen Zahlungsbedingungen. Die Angaben stehen nur im Link selbst, hinter dem Zeichen #. Sie werden nicht an den Server gesendet und nirgends gespeichert.</p>
-    <p class="todo">Nur öffentlich zugängliche Zahlungsbedingungen verwenden, zum Beispiel aus veröffentlichten Lieferbedingungen.</p>
+    <div class="lang" role="group" aria-label="Sprache / Language" style="float:right"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    <p class="eyebrow" data-en="Internal · not linked">Intern · nicht verlinkt</p>
+    <h1 data-en="Create a personal demo link">Persönlichen Demo-Link erstellen</h1>
+    <p data-en="The link opens the demo with the company's name and its payment terms. Both sit only in the link itself, after the # sign. They are not sent to the server and not stored anywhere.">Der Link öffnet die Demo mit dem Namen des Unternehmens und seinen Zahlungsbedingungen. Beides steht nur im Link selbst, hinter dem Zeichen #. Es wird nicht an den Server gesendet und nirgends gespeichert.</p>
+    <p class="todo" data-en="Use only payment terms that are public, for example from published terms of delivery.">Nur öffentlich zugängliche Zahlungsbedingungen verwenden, zum Beispiel aus veröffentlichten Lieferbedingungen.</p>
     <form class="form" id="builder" style="margin-top:24px">
       <div class="form-grid">
-        <label class="full">Unternehmen<input id="firma" maxlength="80" required placeholder="Muster Maschinenbau GmbH"></label>
-        <label class="full">Zahlungsbedingungen (Absatz aus den Lieferbedingungen)<textarea id="klausel" maxlength="4000" style="min-height:160px" placeholder="30 % bei Auftragserteilung, 60 % bei Versandbereitschaft, 10 % nach Abnahme."></textarea></label>
+        <label class="full"><span data-en="Company">Unternehmen</span><input id="firma" maxlength="80" required placeholder="Muster Maschinenbau GmbH"></label>
+        <label class="full"><span data-en="Payment terms (paragraph from the terms of delivery)">Zahlungsbedingungen (Absatz aus den Lieferbedingungen)</span><textarea id="klausel" maxlength="4000" style="min-height:160px" placeholder="30 % bei Auftragserteilung, 60 % bei Versandbereitschaft, 10 % nach Abnahme."></textarea></label>
+        <label class="full"><span data-en="Language of the demo">Sprache der Demo</span><select id="sprache" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #d0ddd5;border-radius:7px;background:#fbfdfb"><option value="" data-en="Visitor's browser language">Browsersprache des Besuchers</option><option value="de">Deutsch</option><option value="en">English</option></select></label>
       </div>
-      <button class="button button-primary" type="submit">Link erstellen</button>
+      <button class="button button-primary" type="submit" data-en="Create link">Link erstellen</button>
     </form>
     <div id="result" hidden>
-      <h2>Ihr Link</h2>
+      <h2 data-en="Your link">Ihr Link</h2>
       <p><textarea id="link" readonly style="width:100%;min-height:110px;padding:12px;border:1px solid #c9d6ce;border-radius:8px;font-family:var(--mono);font-size:13px"></textarea></p>
-      <p><button class="button button-ghost button-small" id="copy" type="button">Link kopieren</button> <a class="text-link" id="open" href="#" target="_blank" rel="noopener" style="margin-left:14px">Link öffnen</a> <span class="copied" id="copied" aria-live="polite"></span></p>
+      <p><button class="button button-ghost button-small" id="copy" type="button" data-en="Copy link">Link kopieren</button> <a class="text-link" id="open" href="#" target="_blank" rel="noopener" style="margin-left:14px" data-en="Open link">Link öffnen</a> <span class="hint" id="copied" aria-live="polite"></span></p>
     </div>
   </main>
   <script>
@@ -40,15 +43,16 @@
         event.preventDefault();
         var firma = document.getElementById('firma').value.trim();
         var klausel = document.getElementById('klausel').value.trim();
+        var sprache = document.getElementById('sprache').value;
         if (!firma) return;
-        var url = window.location.origin + '/demo/#firma=' + encodeURIComponent(firma) + (klausel ? '&k=' + encode(klausel) : '');
+        var url = window.location.origin + '/demo/' + (sprache ? '?lang=' + sprache : '') + '#firma=' + encodeURIComponent(firma) + (klausel ? '&k=' + encode(klausel) : '');
         document.getElementById('link').value = url;
         document.getElementById('open').href = url;
         document.getElementById('result').hidden = false;
       });
       document.getElementById('copy').addEventListener('click', function () {
         var field = document.getElementById('link');
-        var done = function () { document.getElementById('copied').textContent = 'Kopiert'; };
+        var done = function () { document.getElementById('copied').textContent = window.CM.t('Kopiert', 'Copied'); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(field.value).then(done, function () { field.select(); });
         else { field.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
       });
